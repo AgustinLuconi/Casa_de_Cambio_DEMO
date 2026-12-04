@@ -56,6 +56,10 @@ js/views/*.js           # pantallas (auth, operaciones, auditoría, sistema)
 assets/                 # fuentes Inter, íconos Material Design y una imagen decorativa
 ```
 
+## Código de referencia (Avalonia / .NET)
+
+La carpeta [`avalonia/`](avalonia/) contiene la **arquitectura real** de la aplicación de escritorio (C# · .NET 8 · Avalonia · MVVM, vistas XAML, servicios tras interfaces), con servicios en memoria y datos ficticios. Sirve para ver cómo está hecho el código; la demo para probar en el navegador es la versión HTML/CSS/JS de este directorio.
+
 ## Créditos
 
 Íconos: [Material Design Icons](https://pictogrammers.com/library/mdi/) (Apache‑2.0). Tipografía: [Inter](https://rsms.me/inter/) (SIL OFL 1.1).
