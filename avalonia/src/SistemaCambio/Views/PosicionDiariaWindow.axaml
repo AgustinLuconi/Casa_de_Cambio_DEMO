@@ -1,0 +1,275 @@
+<hosting:DemoWindow xmlns="https://github.com/avaloniaui"
+        xmlns:hosting="clr-namespace:SistemaCambio.Hosting"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:SistemaCambio.Views.Controls"
+        xmlns:helpers="clr-namespace:SistemaCambio.Views.Helpers"
+        xmlns:conv="clr-namespace:SistemaCambio.Views.Converters"
+        x:Class="SistemaCambio.Views.PosicionDiariaWindow"
+        x:CompileBindings="False"
+        Title="Posición Diaria"
+        Width="1260" MinWidth="850" Height="620" MinHeight="380"
+        WindowStartupLocation="CenterOwner"
+        CanResize="True"
+        Background="{DynamicResource AppBackgroundBrush}">
+
+    <hosting:DemoWindow.Resources>
+        <conv:GananciaSignoToBrushConverter x:Key="GananciaSignoToBrushConverter"/>
+    </hosting:DemoWindow.Resources>
+
+    <hosting:DemoWindow.Styles>
+        <Style Selector="DataGrid.dense-grid DataGridColumnHeader">
+            <Setter Property="Padding" Value="6,2"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="MinHeight" Value="24"/>
+        </Style>
+        <Style Selector="DataGrid.dense-grid DataGridCell">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="MinHeight" Value="24"/>
+        </Style>
+        <Style Selector="DataGrid.dense-grid DataGridRow">
+            <Setter Property="MinHeight" Value="24"/>
+        </Style>
+        <Style Selector="DataGrid.dense-grid TextBox">
+            <Setter Property="MinHeight" Value="0"/>
+            <Setter Property="Height" Value="22"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="4,0"/>
+            <Setter Property="FontSize" Value="11"/>
+        </Style>
+        <Style Selector="DatePicker.dense-filter">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="FontSize" Value="11"/>
+        </Style>
+        <Style Selector="Button.dense-filter">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="12,0"/>
+        </Style>
+    </hosting:DemoWindow.Styles>
+
+    <Grid RowDefinitions="Auto, *, Auto" Margin="12">
+
+        <controls:NotificationPanel x:Name="notificationPanel"
+                                    Grid.RowSpan="3"
+                                    VerticalAlignment="Top"
+                                    HorizontalAlignment="Right"
+                                    ZIndex="100"/>
+
+        <!-- Header: rango de fechas -->
+        <Border Grid.Row="0" Background="{DynamicResource CardBackgroundBrush}"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                CornerRadius="8" Padding="10,6" Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Desde" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                <DatePicker x:Name="dpDesde" Classes="dense-filter" SelectedDate="{Binding FechaDesde}"/>
+                <TextBlock Text="Hasta" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="8,0,0,0"/>
+                <DatePicker x:Name="dpHasta" Classes="dense-filter" SelectedDate="{Binding FechaHasta}"/>
+                <Button Content="Buscar" Classes="Primary dense-filter" Margin="8,0,0,0"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        IsDefault="True"
+                        Command="{Binding BuscarCommand}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Grid de posición -->
+        <Border Grid.Row="1" Background="{DynamicResource CardBackgroundBrush}"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="6">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <!-- MinHeight evita que el texto de "sin datos", superpuesto sobre el
+                         DataGrid, quede aplastado si la ventana se ve forzada a un alto chico. -->
+                    <RowDefinition Height="*" MinHeight="150"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <DataGrid Grid.Row="0" x:Name="dgPosicion" ItemsSource="{Binding Items}" AutoGenerateColumns="False" IsReadOnly="True"
+                          Classes="dense-grid"
+                          BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}"
+                          GridLinesVisibility="All"
+                          HorizontalGridLinesBrush="{DynamicResource BorderBrush}"
+                          VerticalGridLinesBrush="{DynamicResource BorderBrush}"
+                          HeadersVisibility="Column"
+                          HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Auto"
+                          RowHeight="24" ColumnHeaderHeight="25"
+                          FontSize="11">
+                    <DataGrid.Columns>
+                        <!-- CÓDIGO -->
+                        <DataGridTemplateColumn Width="70" MinWidth="60">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="CÓDIGO"/>
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Codigo}" FontWeight="SemiBold" VerticalAlignment="Center" Padding="4,2"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- MONEDA -->
+                        <DataGridTemplateColumn Width="1.2*" MinWidth="110">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="MONEDA"/>
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Nombre}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Padding="4,2"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- T.PASE -->
+                        <DataGridTemplateColumn Width="60" MinWidth="50">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="T.PASE" HorizontalAlignment="Center"/>
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding TipoPase}" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="2,2"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- CAP. INICIAL -->
+                        <DataGridTemplateColumn Width="1.15*" MinWidth="95">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="CAP. INICIAL" HorizontalAlignment="Right"/>
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding CapInicial, StringFormat='{}{0:N2}'}" TextAlignment="Right" VerticalAlignment="Center" Padding="4,2"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- COT. INICIAL -->
+                        <DataGridTemplateColumn Width="1.05*" MinWidth="85">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="COT. INICIAL" HorizontalAlignment="Right"/>
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBox Text="{Binding CotInicialTexto, Mode=TwoWay}" Tag="Inicial"
+                                             Background="Transparent" BorderThickness="0"
+                                             TextAlignment="Right"
+                                             VerticalAlignment="Center"
+                                             VerticalContentAlignment="Center"
+                                             MinHeight="0" Height="22"
+                                             Padding="4,0" FontSize="11"
+                                             helpers:NumericInput.Enabled="True"
+                                             GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"
+                                             Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- USD INICIAL -->
+                        <DataGridTemplateColumn Width="1.05*" MinWidth="85">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="USD INICIAL" HorizontalAlignment="Right"/>
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding UsdInicialFormatted}" TextAlignment="Right" VerticalAlignment="Center" Padding="4,2"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- CAP. FINAL -->
+                        <DataGridTemplateColumn Width="1.15*" MinWidth="95">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="CAP. FINAL" HorizontalAlignment="Right"/>
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding CapFinal, StringFormat='{}{0:N2}'}" TextAlignment="Right" VerticalAlignment="Center" Padding="4,2"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- COT. FINAL -->
+                        <DataGridTemplateColumn Width="1.05*" MinWidth="85">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="COT. FINAL" HorizontalAlignment="Right"/>
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBox Text="{Binding CotFinalTexto, Mode=TwoWay}" Tag="Final"
+                                             Background="Transparent" BorderThickness="0"
+                                             TextAlignment="Right"
+                                             VerticalAlignment="Center"
+                                             VerticalContentAlignment="Center"
+                                             MinHeight="0" Height="22"
+                                             Padding="4,0" FontSize="11"
+                                             helpers:NumericInput.Enabled="True"
+                                             GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"
+                                             Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- USD FINAL -->
+                        <DataGridTemplateColumn Width="1.05*" MinWidth="85">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="USD FINAL" HorizontalAlignment="Right"/>
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding UsdFinalFormatted}" TextAlignment="Right" VerticalAlignment="Center" Padding="4,2"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- GANANCIA -->
+                        <DataGridTemplateColumn Width="1.1*" MinWidth="90">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="GANANCIA" HorizontalAlignment="Right"/>
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding GananciaFormatted}"
+                                               Foreground="{Binding Ganancia, Converter={StaticResource GananciaSignoToBrushConverter}}"
+                                               FontWeight="Bold" TextAlignment="Right"
+                                               Padding="4,2" VerticalAlignment="Center"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Grid.Row="0" x:Name="txtSinDatos" Text="No hay monedas activas para mostrar."
+                           Foreground="{DynamicResource SecondaryTextBrush}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding SinDatos}"/>
+
+                <!-- Total Ganancia al final, abajo de la columna Ganancia -->
+                <Border Grid.Row="1"
+                        Background="{DynamicResource SidebarBackgroundBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1,0,1,1"
+                        Padding="12,5"
+                        IsVisible="{Binding !SinDatos}">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                        <TextBlock Text="TOTAL GANANCIA:"
+                                   FontWeight="Bold" FontSize="11"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBlock Text="{Binding TotalGananciaFormatted}"
+                                   Foreground="{Binding TotalGanancia, Converter={StaticResource GananciaSignoToBrushConverter}}"
+                                   FontWeight="Bold" FontSize="13"
+                                   TextAlignment="Right" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Footer -->
+        <Grid Grid.Row="2" Margin="0,8,0,0">
+            <Button HorizontalAlignment="Right" Content="Cerrar" Classes="Secondary dense-filter"
+                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                    Click="BtnCerrar_Click"/>
+        </Grid>
+    </Grid>
+</hosting:DemoWindow>

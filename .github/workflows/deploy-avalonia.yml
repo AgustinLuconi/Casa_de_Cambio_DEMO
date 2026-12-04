@@ -1,0 +1,47 @@
+name: Publicar demo Avalonia en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["avalonia/**", ".github/workflows/deploy-avalonia.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet workload install wasm-tools
+      - run: dotnet publish avalonia/src/SistemaCambio.Browser -c Release -o out
+      - name: Preparar sitio (demo Avalonia en la raíz, demo JS en /js-demo/)
+        run: |
+          mkdir site
+          cp -r out/wwwroot/. site/
+          mkdir site/js-demo
+          cp -r index.html css js assets site/js-demo/
+          touch site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,143 @@
+<hosting:DemoWindow xmlns="https://github.com/avaloniaui"
+        xmlns:hosting="clr-namespace:SistemaCambio.Hosting"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:SistemaCambio.Views.Controls"
+        xmlns:helpers="clr-namespace:SistemaCambio.Views.Helpers"
+        xmlns:vm="clr-namespace:SistemaCambio.ViewModels"
+        x:Class="SistemaCambio.Views.ArbitrajeWindow"
+        x:CompileBindings="False"
+        Title="Compra / Venta"
+        Width="620" MinWidth="480" Height="680" MinHeight="440"
+        WindowStartupLocation="CenterOwner"
+        CanResize="True"
+        Background="{DynamicResource AppBackgroundBrush}">
+
+    <Panel Margin="16">
+        <controls:NotificationPanel x:Name="notificationPanel"
+                                    VerticalAlignment="Top"
+                                    HorizontalAlignment="Right"
+                                    ZIndex="100"/>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid RowDefinitions="Auto, Auto, Auto, Auto">
+
+        <!-- ── COMPRA ── -->
+        <Border Grid.Row="0" Background="{DynamicResource CardBackgroundBrush}"
+                BorderBrush="#1E88E5" BorderThickness="2" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+            <Grid ColumnDefinitions="110, *" RowDefinitions="Auto, Auto, Auto, Auto, Auto">
+                <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="Compra" FontSize="16" FontWeight="Bold"
+                           Foreground="#1E88E5" Margin="0,0,0,10"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Moneda" VerticalAlignment="Center"
+                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,10"/>
+                <ComboBox x:Name="cmbMonedaCompra" Grid.Row="1" Grid.Column="1" ItemsSource="{Binding MonedasDisponibles}"
+                          SelectedItem="{Binding MonedaCompra}" DisplayMemberBinding="{Binding Codigo}"
+                          HorizontalAlignment="Stretch" Margin="0,0,0,10"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Mon. Extranjera" VerticalAlignment="Center"
+                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,10"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtMontoCompra" Text="{Binding MontoExtranjeroCompraTexto}"
+                         TextAlignment="Right" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"
+                         helpers:NumericInput.Enabled="True"
+                         GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Cotización" VerticalAlignment="Center"
+                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,10"/>
+                <Grid Grid.Row="3" Grid.Column="1" ColumnDefinitions="*, *" Margin="0,0,0,10">
+                    <TextBox Grid.Column="0" x:Name="txtCotizacionCompra" Text="{Binding CotizacionCompraTexto}"
+                             TextAlignment="Right"
+                             helpers:NumericInput.Enabled="True"
+                             GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+                    <StackPanel Grid.Column="1" Spacing="2" Margin="8,0,0,0">
+                        <TextBlock Text="Pesos" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBox Text="{Binding PesosCompraTexto}" TextAlignment="Right"
+                                 helpers:NumericInput.Enabled="True"
+                                 GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="Acredita en" VerticalAlignment="Center"
+                           Foreground="{DynamicResource SecondaryTextBrush}"/>
+                <AutoCompleteBox Grid.Row="4" Grid.Column="1" x:Name="cmbCuentaCompra"
+                                 HorizontalAlignment="Stretch"
+                                 Watermark="Buscar cuenta..."
+                                 MaxDropDownHeight="240"/>
+            </Grid>
+        </Border>
+
+        <!-- ── VENTA ── -->
+        <Border Grid.Row="1" Background="{DynamicResource CardBackgroundBrush}"
+                BorderBrush="#E53935" BorderThickness="2" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+            <Grid ColumnDefinitions="110, *" RowDefinitions="Auto, Auto, Auto, Auto, Auto">
+                <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="Venta" FontSize="16" FontWeight="Bold"
+                           Foreground="#E53935" Margin="0,0,0,10"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Moneda" VerticalAlignment="Center"
+                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,10"/>
+                <ComboBox x:Name="cmbMonedaVenta" Grid.Row="1" Grid.Column="1" ItemsSource="{Binding MonedasDisponibles}"
+                          SelectedItem="{Binding MonedaVenta}" DisplayMemberBinding="{Binding Codigo}"
+                          HorizontalAlignment="Stretch" Margin="0,0,0,10"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Mon. Extranjera" VerticalAlignment="Center"
+                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,10"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtMontoVenta" Text="{Binding MontoExtranjeroVentaTexto}"
+                         TextAlignment="Right" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"
+                         helpers:NumericInput.Enabled="True"
+                         GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Cotización" VerticalAlignment="Center"
+                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,10"/>
+                <Grid Grid.Row="3" Grid.Column="1" ColumnDefinitions="*, *" Margin="0,0,0,10">
+                    <TextBox Grid.Column="0" x:Name="txtCotizacionVenta" Text="{Binding CotizacionVentaTexto}"
+                             TextAlignment="Right"
+                             helpers:NumericInput.Enabled="True"
+                             GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+                    <StackPanel Grid.Column="1" Spacing="2" Margin="8,0,0,0">
+                        <TextBlock Text="Pesos" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <TextBox Text="{Binding PesosVentaTexto}" TextAlignment="Right"
+                                 helpers:NumericInput.Enabled="True"
+                                 GotFocus="TextBox_GotFocus" LostFocus="TextBox_LostFocus"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="Debita de" VerticalAlignment="Center"
+                           Foreground="{DynamicResource SecondaryTextBrush}"/>
+                <AutoCompleteBox Grid.Row="4" Grid.Column="1" x:Name="cmbCuentaVenta"
+                                 HorizontalAlignment="Stretch"
+                                 Watermark="Buscar cuenta..."
+                                 MaxDropDownHeight="240"/>
+            </Grid>
+        </Border>
+
+        <!-- ── Footer ── -->
+        <Border Grid.Row="2" Background="{DynamicResource CardBackgroundBrush}"
+                BorderBrush="{DynamicResource DangerBrush}" BorderThickness="1" CornerRadius="8"
+                Padding="12,8" Margin="0,0,0,12" IsVisible="{Binding MostrarError}">
+            <TextBlock Text="{Binding MensajeError}" Foreground="{DynamicResource DangerBrush}"
+                       TextWrapping="Wrap" FontSize="12"/>
+        </Border>
+
+        <Grid Grid.Row="3" ColumnDefinitions="110, *" RowDefinitions="Auto, Auto, Auto">
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Tipo operación" VerticalAlignment="Center"
+                       Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,10"/>
+            <ComboBox x:Name="cmbTipoOperacion" Grid.Row="0" Grid.Column="1" ItemsSource="{Binding TiposOperacion}" SelectedItem="{Binding TipoOperacion}"
+                      Width="160" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Observaciones" VerticalAlignment="Center"
+                       Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,10"/>
+            <TextBox x:Name="txtObservaciones" Grid.Row="1" Grid.Column="1" Text="{Binding Observaciones}" Height="32" Margin="0,0,0,10"/>
+
+            <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="10"
+                        HorizontalAlignment="Right">
+                <Button x:Name="btnAceptar" Content="Aceptar" Classes="Primary" Width="110" Height="36"
+                        Command="{Binding AceptarCommand}"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                <Button Content="Cancelar" Classes="Secondary" Width="110" Height="36"
+                        Click="BtnCancelar_Click"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+            </Grid>
+        </ScrollViewer>
+    </Panel>
+</hosting:DemoWindow>

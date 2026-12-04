@@ -1,0 +1,279 @@
+<hosting:DemoWindow xmlns="https://github.com/avaloniaui"
+        xmlns:hosting="clr-namespace:SistemaCambio.Hosting"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:icon="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+        xmlns:controls="clr-namespace:SistemaCambio.Views.Controls"
+        xmlns:converters="clr-namespace:SistemaCambio.Views.Converters"
+        x:Class="SistemaCambio.Views.CierreCajaWindow"
+        x:CompileBindings="False"
+        Title="Cierre de Caja Diario"
+        Width="980" MinWidth="800" Height="700" MinHeight="520"
+        WindowStartupLocation="CenterOwner"
+        CanResize="True"
+        Background="{DynamicResource AppBackgroundBrush}">
+
+    <hosting:DemoWindow.Resources>
+        <converters:SinDiferenciasToBrushConverter x:Key="SinDiferenciasToBrushConverter"/>
+        <converters:CerradoToBackgroundBrushConverter x:Key="CerradoToBackgroundBrushConverter"/>
+        <converters:CerradoToBorderBrushConverter x:Key="CerradoToBorderBrushConverter"/>
+        <converters:CerradoToEstadoTextoBrushConverter x:Key="CerradoToEstadoTextoBrushConverter"/>
+        <converters:HexColorToBrushConverter x:Key="HexColorToBrushConverter"/>
+    </hosting:DemoWindow.Resources>
+
+    <hosting:DemoWindow.Styles>
+        <Style Selector="DataGrid.dense-grid DataGridColumnHeader">
+            <Setter Property="Padding" Value="8,2"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="MinHeight" Value="24"/>
+        </Style>
+        <Style Selector="DataGrid.dense-grid DataGridCell">
+            <Setter Property="Padding" Value="6,2"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="MinHeight" Value="22"/>
+        </Style>
+        <Style Selector="DataGrid.dense-grid DataGridRow">
+            <Setter Property="MinHeight" Value="22"/>
+        </Style>
+    </hosting:DemoWindow.Styles>
+
+    <Grid RowDefinitions="Auto, *, Auto" Margin="14">
+        
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{DynamicResource CardBackgroundBrush}" 
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" 
+                CornerRadius="8" Padding="12,8" Margin="0,0,0,10">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10">
+                    <icon:MaterialIcon Kind="CashRegister" Foreground="{DynamicResource AccentBrush}" Width="22" Height="22"/>
+                    <TextBlock Text="Cierre de Caja Diario" FontWeight="SemiBold" FontSize="15" 
+                               Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock Grid.Column="2" Text="{Binding FechaTexto}" FontSize="12"
+                           Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="10">
+                
+                <!-- Operations Summary -->
+                <Border Background="{DynamicResource SidebarBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" 
+                        BorderThickness="1" CornerRadius="8" Padding="12,10">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="RESUMEN DE OPERACIONES DEL DÍA" FontWeight="SemiBold" FontSize="12" 
+                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                        
+                        <Grid ColumnDefinitions="*, *">
+                            <!-- Purchases -->
+                            <Border Grid.Column="0" Background="{DynamicResource CardBackgroundBrush}" 
+                                    BorderBrush="{DynamicResource SuccessBrush}" BorderThickness="1" 
+                                    CornerRadius="8" Padding="12,8" Margin="0,0,6,0">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="COMPRAS (Ingreso de divisa)" FontWeight="SemiBold" FontSize="12"
+                                               Foreground="{DynamicResource SuccessBrush}"/>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="Cantidad:" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                        <TextBlock Text="{Binding CantidadComprasTexto}" FontWeight="Bold" FontSize="12"
+                                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                    </StackPanel>
+                                    <ItemsControl ItemsSource="{Binding ComprasPorMoneda}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding}" FontWeight="Bold" FontSize="11"
+                                                           Foreground="{DynamicResource SuccessBrush}"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="Total ARS:" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                        <TextBlock Text="{Binding ComprasArsTexto}" FontSize="11"
+                                                   Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Sales -->
+                            <Border Grid.Column="1" Background="{DynamicResource CardBackgroundBrush}" 
+                                    BorderBrush="{DynamicResource DangerBrush}" BorderThickness="1" 
+                                    CornerRadius="8" Padding="12,8" Margin="6,0,0,0">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="VENTAS (Salida de divisa)" FontWeight="SemiBold" FontSize="12"
+                                               Foreground="{DynamicResource DangerBrush}"/>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="Cantidad:" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                        <TextBlock Text="{Binding CantidadVentasTexto}" FontWeight="Bold" FontSize="12"
+                                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                    </StackPanel>
+                                    <ItemsControl ItemsSource="{Binding VentasPorMoneda}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding}" FontWeight="Bold" FontSize="11"
+                                                           Foreground="{DynamicResource DangerBrush}"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="Total ARS:" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                        <TextBlock Text="{Binding VentasArsTexto}" FontSize="11"
+                                                   Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Current Balances (Cards más anchas y en gris neutro) -->
+                <Border Background="{DynamicResource SidebarBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" 
+                        BorderThickness="1" CornerRadius="8" Padding="12,10">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="SALDOS ACTUALES DE CAJA" FontWeight="SemiBold" FontSize="12" 
+                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                        
+                        <ItemsControl ItemsSource="{Binding Saldos}" Margin="0,4">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{DynamicResource CardBackgroundBrush}"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                            CornerRadius="8" Padding="12,8" Margin="0,0,10,10" Width="215">
+                                        <StackPanel Spacing="3">
+                                            <TextBlock Text="{Binding Nombre}" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource SecondaryTextBrush}" FontSize="11"/>
+                                            <TextBlock Text="{Binding SaldoFormatted}" FontSize="16" FontWeight="Bold" 
+                                                       Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Audit Differences -->
+                <Border Background="{DynamicResource SidebarBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" 
+                        BorderThickness="1" CornerRadius="8" Padding="12,10">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="DIFERENCIAS DE ARQUEOS" FontWeight="SemiBold" FontSize="12" 
+                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="Total diferencias del día:" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding TotalDiferenciasTexto}" FontWeight="Bold" FontSize="15"
+                                       Foreground="{Binding SinDiferencias, Converter={StaticResource SinDiferenciasToBrushConverter}}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Operaciones del Día -->
+                <Border Background="{DynamicResource SidebarBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1" CornerRadius="8" Padding="12,10">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="OPERACIONES DEL DÍA" FontWeight="SemiBold" FontSize="12"
+                                       Foreground="{DynamicResource PrimaryTextBrush}"/>
+                            <TextBlock Text="{Binding CantidadOperacionesTexto}"
+                                       Foreground="{DynamicResource SecondaryTextBrush}" FontSize="11"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <DataGrid ItemsSource="{Binding OperacionesDia}" AutoGenerateColumns="False"
+                                  Classes="dense-grid"
+                                  MaxHeight="180" IsReadOnly="True"
+                                  BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}"
+                                  GridLinesVisibility="All"
+                                  HorizontalGridLinesBrush="{DynamicResource BorderBrush}"
+                                  VerticalGridLinesBrush="{DynamicResource BorderBrush}"
+                                  HeadersVisibility="Column"
+                                  RowHeight="22" ColumnHeaderHeight="25"
+                                  FontSize="11"
+                                  Background="Transparent">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="HORA"
+                                    Binding="{Binding Fecha, StringFormat='{}{0:HH:mm}'}" Width="60"/>
+                                <DataGridTextColumn Header="TIPO"
+                                    Binding="{Binding TipoOperacion}" Width="100"/>
+                                <DataGridTextColumn Header="ORIGEN"
+                                    Binding="{Binding MontoTotalOrigen, StringFormat='{}{0:N2}'}" Width="110"/>
+                                <DataGridTextColumn Header="DESTINO"
+                                    Binding="{Binding MontoTotalDestino, StringFormat='{}{0:N2}'}" Width="110"/>
+                                <DataGridTextColumn Header="COTIZACIÓN"
+                                    Binding="{Binding CotizacionAplicada, StringFormat='{}{0:N4}'}" Width="95"/>
+                                <DataGridTextColumn Header="OBSERVACIONES"
+                                    Binding="{Binding Observaciones}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Observations -->
+                <Border Background="{DynamicResource SidebarBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1" CornerRadius="8" Padding="12,10">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="OBSERVACIONES" FontWeight="SemiBold" FontSize="12" 
+                                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+                        <TextBox Text="{Binding Observaciones}" Height="55" AcceptsReturn="True" FontSize="11"
+                                 IsReadOnly="{Binding ObservacionesSoloLectura}"
+                                 Watermark="Ingrese observaciones sobre el cierre del día..."/>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Footer -->
+        <Grid Grid.Row="2" ColumnDefinitions="Auto, *, Auto" Margin="0,10,0,0">
+            <Border Grid.Column="0"
+                    Background="{Binding Cerrado, Converter={StaticResource CerradoToBackgroundBrushConverter}}"
+                    BorderBrush="{Binding Cerrado, Converter={StaticResource CerradoToBorderBrushConverter}}"
+                    BorderThickness="1" CornerRadius="6" Padding="10,5" IsVisible="{Binding BorderEstadoVisible}">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <icon:MaterialIcon Kind="Information" Foreground="{DynamicResource WarningBrush}" Width="14" Height="14"/>
+                    <TextBlock Text="{Binding EstadoTexto}" FontSize="11"
+                               Foreground="{Binding Cerrado, Converter={StaticResource CerradoToEstadoTextoBrushConverter}}" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                <Button Background="{DynamicResource AccentBrush}" Foreground="White"
+                        Height="32" Padding="14,0" CornerRadius="6" Cursor="Hand"
+                        FontSize="12"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        IsDefault="True"
+                        IsEnabled="{Binding BtnGenerarHabilitado}"
+                        Command="{Binding GenerarCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <icon:MaterialIcon Kind="Calculator" Width="14" Height="14" VerticalAlignment="Center"/>
+                        <TextBlock Text="Generar Cierre" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Background="{DynamicResource SuccessBrush}" Foreground="White"
+                        Height="32" Padding="14,0" CornerRadius="6" Cursor="Hand"
+                        FontSize="12"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        IsEnabled="{Binding BtnCerrarDefinitivoHabilitado}"
+                        Command="{Binding CerrarDefinitivoCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <icon:MaterialIcon Kind="Lock" Width="14" Height="14" VerticalAlignment="Center"/>
+                        <TextBlock Text="Cerrar Definitivo" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Content="Cancelar" Classes="Secondary" Width="90" Height="32"
+                        FontSize="12"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        Click="BtnCancelar_Click"/>
+            </StackPanel>
+        </Grid>
+        <controls:NotificationPanel x:Name="notificationPanel"
+                                         Grid.RowSpan="3"
+                                         VerticalAlignment="Top"
+                                         HorizontalAlignment="Right"
+                                         ZIndex="100"/>
+    </Grid>
+</hosting:DemoWindow>

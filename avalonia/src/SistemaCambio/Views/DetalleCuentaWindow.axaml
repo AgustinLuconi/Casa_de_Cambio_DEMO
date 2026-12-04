@@ -1,0 +1,330 @@
+<hosting:DemoWindow xmlns="https://github.com/avaloniaui"
+        xmlns:hosting="clr-namespace:SistemaCambio.Hosting"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:icon="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+        xmlns:converters="clr-namespace:SistemaCambio.Views.Converters"
+        x:Class="SistemaCambio.Views.DetalleCuentaWindow"
+        x:Name="wnd"
+        x:CompileBindings="False"
+        Title="Detalle de Cuenta"
+        Width="1100" MinWidth="850" Height="720" MinHeight="480"
+        WindowStartupLocation="CenterOwner"
+        CanResize="True"
+        Background="{DynamicResource AppBackgroundBrush}">
+
+    <hosting:DemoWindow.Resources>
+        <converters:HexColorToBrushConverter x:Key="HexColorToBrushConverter"/>
+        <converters:GananciaSignoToBrushConverter x:Key="GananciaSignoToBrushConverter"/>
+    </hosting:DemoWindow.Resources>
+
+    <hosting:DemoWindow.Styles>
+        <Style Selector="DataGrid.dense-grid DataGridColumnHeader">
+            <Setter Property="Padding" Value="8,2"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="MinHeight" Value="24"/>
+        </Style>
+        <Style Selector="DataGrid.dense-grid DataGridCell">
+            <Setter Property="Padding" Value="6,2"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="MinHeight" Value="22"/>
+        </Style>
+        <Style Selector="DataGrid.dense-grid DataGridRow">
+            <Setter Property="MinHeight" Value="22"/>
+        </Style>
+        <Style Selector="DatePicker.dense-filter">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="FontSize" Value="11"/>
+        </Style>
+        <Style Selector="ComboBox.dense-filter">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="8,2"/>
+        </Style>
+        <Style Selector="Button.dense-filter">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="12,0"/>
+        </Style>
+    </hosting:DemoWindow.Styles>
+
+    <Grid RowDefinitions="Auto, *, Auto" Margin="14,10">
+
+        <!-- Header compacto con Info de Cuenta y Saldos Actuales en la misma fila -->
+        <Border Grid.Row="0" Background="{DynamicResource CardBackgroundBrush}"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                CornerRadius="6" Padding="10,6" Margin="0,0,0,8">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <icon:MaterialIcon Kind="Bank" Foreground="{DynamicResource AccentBrush}" Width="20" Height="20" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding NombreCuenta}" FontWeight="Bold" FontSize="15"
+                               Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center"/>
+                    <Border Background="{DynamicResource AppBackgroundBrush}" CornerRadius="4" Padding="6,2"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding TipoCuenta}" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"/>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <TextBlock Text="Saldos actuales:" FontSize="11" FontWeight="SemiBold"
+                               Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                    <ItemsControl ItemsSource="{Binding Saldos}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="6"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Background="{DynamicResource AppBackgroundBrush}"
+                                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                        CornerRadius="4" Padding="8,3"
+                                        Cursor="Hand" ToolTip.Tip="Filtrar movimientos por esta moneda"
+                                        Command="{Binding #wnd.DataContext.FiltrarPorMonedaCommand}"
+                                        CommandParameter="{Binding Moneda}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Moneda}" FontWeight="Bold" FontSize="11"
+                                                   Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding SaldoFormatted}" FontWeight="Bold" FontSize="12"
+                                                   Foreground="{Binding ColorHex, Converter={StaticResource HexColorToBrushConverter}}"
+                                                   VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Movimientos: Conciliados y Pendientes -->
+        <Border Grid.Row="1" Background="{DynamicResource CardBackgroundBrush}"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                CornerRadius="6" Padding="12,10">
+            <Grid RowDefinitions="Auto, *">
+                <!-- Toolbar de Filtros compacta -->
+                <WrapPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,10,4" VerticalAlignment="Center">
+                        <TextBlock Text="Desde" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <DatePicker Classes="dense-filter" SelectedDate="{Binding FechaDesde}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,10,4" VerticalAlignment="Center">
+                        <TextBlock Text="Hasta" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <DatePicker Classes="dense-filter" SelectedDate="{Binding FechaHasta}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,10,4" VerticalAlignment="Center">
+                        <TextBlock Text="Moneda" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                        <ComboBox Classes="dense-filter" Width="110" ItemsSource="{Binding MonedasFiltro}" SelectedItem="{Binding MonedaSeleccionada}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,0,4" VerticalAlignment="Center">
+                        <Button Content="Filtrar" Classes="Primary dense-filter" Command="{Binding FiltrarCommand}"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                        <Button Content="Limpiar Filtro" Classes="Secondary dense-filter" Command="{Binding LimpiarFiltroCommand}"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                    </StackPanel>
+                </WrapPanel>
+
+                <!-- ScrollViewer principal que envuelve las dos tablas -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="6">
+                        <!-- Sección Movimientos Conciliados -->
+                        <Grid ColumnDefinitions="Auto, *" Margin="0,0,0,2">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <icon:MaterialIcon Kind="CheckCircleOutline" Foreground="{DynamicResource SuccessBrush}" Width="15" Height="15" VerticalAlignment="Center"/>
+                                <TextBlock Text="Movimientos Conciliados" FontWeight="Bold" FontSize="11"
+                                           Foreground="{DynamicResource SuccessBrush}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <DataGrid Classes="dense-grid" ItemsSource="{Binding MovimientosConciliados}" AutoGenerateColumns="False"
+                                  BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}"
+                                  GridLinesVisibility="All"
+                                  HorizontalGridLinesBrush="{DynamicResource BorderBrush}"
+                                  VerticalGridLinesBrush="{DynamicResource BorderBrush}"
+                                  HeadersVisibility="Column"
+                                  RowHeight="22" ColumnHeaderHeight="25"
+                                  FontSize="11"
+                                  MaxHeight="400"
+                                  VerticalScrollBarVisibility="Auto"
+                                  IsReadOnly="True"
+                                  IsVisible="{Binding !SinConciliados}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="FECHA" Binding="{Binding Fecha, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}" Width="Auto" MinWidth="130"/>
+                                <DataGridTextColumn Header="CÓDIGO OPERACIÓN" Binding="{Binding CodigoOperacion}" Width="Auto" MinWidth="120"/>
+                                <DataGridTemplateColumn Header="DETALLE" Width="*" MinWidth="180">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Detalle}" TextTrimming="CharacterEllipsis" Padding="6,2"
+                                                       VerticalAlignment="Center" ToolTip.Tip="{Binding Detalle}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="MONEDA" Binding="{Binding Moneda}" Width="Auto" MinWidth="70"/>
+                                <DataGridTemplateColumn Header="DEBE" Width="110">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding DebitoFormatted}" TextAlignment="Right" Padding="6,2" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="HABER" Width="110">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding CreditoFormatted}" TextAlignment="Right" Padding="6,2" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="CONCILIAR" Width="80">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding Conciliado, Mode=TwoWay}" HorizontalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <!-- Estado vacío compacto si no hay movimientos conciliados -->
+                        <Border Background="{DynamicResource AppBackgroundBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                CornerRadius="4" Padding="8,4" Margin="0,0,0,4"
+                                IsVisible="{Binding SinConciliados}">
+                            <TextBlock Text="No hay movimientos conciliados en el período seleccionado."
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="11" HorizontalAlignment="Center"/>
+                        </Border>
+
+                        <!-- Totales Conciliados alineados directamente debajo de DEBE y HABER -->
+                        <ItemsControl ItemsSource="{Binding TotalesPeriodoConciliados}" IsVisible="{Binding !SinConciliados}" Margin="0,2,0,8">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="*, 110, 110, 80" Margin="0,2">
+                                        <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0">
+                                            <TextBlock Text="TOTALES" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                            <TextBlock Text="{Binding Moneda, StringFormat=' ({0}):'}" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                        </StackPanel>
+                                        <Border Grid.Column="1" Background="#0078D7" CornerRadius="3" Padding="6,2" Margin="1,0">
+                                            <TextBlock Text="{Binding TotalDebeFormatted}" Foreground="White"
+                                                       FontWeight="Bold" FontSize="11" TextAlignment="Right"/>
+                                        </Border>
+                                        <Border Grid.Column="2" Background="#0078D7" CornerRadius="3" Padding="6,2" Margin="1,0">
+                                            <TextBlock Text="{Binding TotalHaberFormatted}" Foreground="White"
+                                                       FontWeight="Bold" FontSize="11" TextAlignment="Right"/>
+                                        </Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- Sección Movimientos Pendientes de Conciliar -->
+                        <Grid ColumnDefinitions="Auto, *" Margin="0,6,0,2">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <icon:MaterialIcon Kind="ClockOutline" Foreground="{DynamicResource WarningBrush}" Width="15" Height="15" VerticalAlignment="Center"/>
+                                <TextBlock Text="Pendientes de Conciliar" FontWeight="Bold" FontSize="11"
+                                           Foreground="{DynamicResource WarningBrush}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <DataGrid Classes="dense-grid" ItemsSource="{Binding MovimientosPendientes}" AutoGenerateColumns="False"
+                                  BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}"
+                                  GridLinesVisibility="All"
+                                  HorizontalGridLinesBrush="{DynamicResource BorderBrush}"
+                                  VerticalGridLinesBrush="{DynamicResource BorderBrush}"
+                                  HeadersVisibility="Column"
+                                  RowHeight="22" ColumnHeaderHeight="25"
+                                  FontSize="11"
+                                  MaxHeight="400"
+                                  VerticalScrollBarVisibility="Auto"
+                                  IsReadOnly="True"
+                                  IsVisible="{Binding !SinPendientes}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="FECHA" Binding="{Binding Fecha, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}" Width="Auto" MinWidth="130"/>
+                                <DataGridTextColumn Header="CÓDIGO OPERACIÓN" Binding="{Binding CodigoOperacion}" Width="Auto" MinWidth="120"/>
+                                <DataGridTemplateColumn Header="DETALLE" Width="*" MinWidth="180">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Detalle}" TextTrimming="CharacterEllipsis" Padding="6,2"
+                                                       VerticalAlignment="Center" ToolTip.Tip="{Binding Detalle}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="MONEDA" Binding="{Binding Moneda}" Width="Auto" MinWidth="70"/>
+                                <DataGridTemplateColumn Header="DEBE" Width="110">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding DebitoFormatted}" TextAlignment="Right" Padding="6,2" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="HABER" Width="110">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding CreditoFormatted}" TextAlignment="Right" Padding="6,2" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="CONCILIAR" Width="80">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding Conciliado, Mode=TwoWay}" HorizontalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <!-- Estado vacío compacto si no hay movimientos pendientes -->
+                        <Border Background="{DynamicResource AppBackgroundBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                CornerRadius="4" Padding="8,4" Margin="0,0,0,4"
+                                IsVisible="{Binding SinPendientes}">
+                            <TextBlock Text="No hay movimientos pendientes de conciliar."
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="11" HorizontalAlignment="Center"/>
+                        </Border>
+
+                        <!-- Totales Pendientes alineados directamente debajo de DEBE y HABER -->
+                        <ItemsControl ItemsSource="{Binding TotalesPeriodoPendientes}" IsVisible="{Binding !SinPendientes}" Margin="0,2,0,4">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="*, 110, 110, 80" Margin="0,2">
+                                        <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0">
+                                            <TextBlock Text="TOTALES" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                            <TextBlock Text="{Binding Moneda, StringFormat=' ({0}):'}" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                        </StackPanel>
+                                        <Border Grid.Column="1" Background="#0078D7" CornerRadius="3" Padding="6,2" Margin="1,0">
+                                            <TextBlock Text="{Binding TotalDebeFormatted}" Foreground="White"
+                                                       FontWeight="Bold" FontSize="11" TextAlignment="Right"/>
+                                        </Border>
+                                        <Border Grid.Column="2" Background="#0078D7" CornerRadius="3" Padding="6,2" Margin="1,0">
+                                            <TextBlock Text="{Binding TotalHaberFormatted}" Foreground="White"
+                                                       FontWeight="Bold" FontSize="11" TextAlignment="Right"/>
+                                        </Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- Footer -->
+        <Grid Grid.Row="2" Margin="0,12,0,0" ColumnDefinitions="Auto, Auto, *">
+            <Button Grid.Column="0" Content="Exportar PDF" Classes="Secondary" Height="40"
+                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                    Margin="0,0,10,0" Click="BtnExportarPdf_Click"/>
+            <Button Grid.Column="1" Content="Exportar Excel" Classes="Secondary" Height="40"
+                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                    Click="BtnExportarCsv_Click"/>
+            <Button Grid.Column="2" HorizontalAlignment="Right" Content="Cerrar" Classes="Secondary" Width="100" Height="40"
+                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                    Click="BtnCerrar_Click"/>
+        </Grid>
+
+    </Grid>
+</hosting:DemoWindow>

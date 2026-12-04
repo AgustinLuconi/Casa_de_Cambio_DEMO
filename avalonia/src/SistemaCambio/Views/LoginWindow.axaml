@@ -1,0 +1,206 @@
+<hosting:DemoWindow xmlns="https://github.com/avaloniaui"
+        xmlns:hosting="clr-namespace:SistemaCambio.Hosting"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:icon="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+        xmlns:vm="clr-namespace:SistemaCambio.ViewModels"
+        x:DataType="vm:LoginViewModel"
+        x:Class="SistemaCambio.Views.LoginWindow"
+        Title="Casa de Cambio - Iniciar Sesion"
+        Width="480" Height="660"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False"
+        Background="#101c22">
+
+    <Grid>
+        <!-- Brillo ambiental esquina superior izquierda -->
+        <Ellipse Width="350" Height="350" Fill="#13a4ec" Opacity="0.06"
+                 HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-80,-60,0,0">
+            <Ellipse.Effect>
+                <BlurEffect Radius="80"/>
+            </Ellipse.Effect>
+        </Ellipse>
+
+        <!-- Brillo ambiental esquina inferior derecha -->
+        <Ellipse Width="280" Height="280" Fill="#0d79b3" Opacity="0.07"
+                 HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-60,-60">
+            <Ellipse.Effect>
+                <BlurEffect Radius="80"/>
+            </Ellipse.Effect>
+        </Ellipse>
+
+        <!-- Tarjeta principal (glassmorphism) -->
+        <Border Background="#14232b" CornerRadius="16"
+                BorderBrush="#1e3441" BorderThickness="1"
+                BoxShadow="0 25 60 0 #99000000"
+                Width="400"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                ClipToBounds="True">
+            <StackPanel>
+
+                <!-- Imagen de cabecera con overlay gradiente -->
+                <Grid Height="140" ClipToBounds="True">
+                    <Image Source="avares://SistemaCambio/Assets/login_header.jpg"
+                           Stretch="UniformToFill"/>
+                    <Rectangle>
+                        <Rectangle.Fill>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#0014232b" Offset="0"/>
+                                <GradientStop Color="#CC14232b" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                </Grid>
+
+                <!-- Contenido de la tarjeta -->
+                <StackPanel Spacing="16" Margin="32,0,32,32">
+
+                    <!-- Ícono flotante sobre la imagen -->
+                    <Border Width="52" Height="52" CornerRadius="14"
+                            Background="#1a3a50"
+                            HorizontalAlignment="Center"
+                            Margin="0,-26,0,0">
+                        <icon:MaterialIcon Kind="CurrencyUsd" Width="28" Height="28"
+                                           Foreground="#13a4ec"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                    </Border>
+
+                    <!-- Títulos -->
+                    <TextBlock Text="Casa de Cambio"
+                               FontSize="26" FontWeight="Bold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="Sistema de Gestión de Divisas · DEMO"
+                               FontSize="13" Foreground="#94A3B8"
+                               HorizontalAlignment="Center"
+                               Margin="0,-8,0,4"/>
+
+                    <!-- Campo: Usuario -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Usuario" Foreground="#CBD5E1" FontSize="13"/>
+                        <Grid>
+                            <TextBox Text="{Binding Username}"
+                                     Padding="44,12,12,12"
+                                     Height="44"
+                                     Background="#0c151a"
+                                     Foreground="White"
+                                     BorderBrush="#233c4a"
+                                     BorderThickness="1"
+                                     CornerRadius="10"
+                                     Watermark="Usuario o correo electrónico"/>
+                            <icon:MaterialIcon Kind="AccountOutline"
+                                               Width="18" Height="18"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Left"
+                                               Margin="14,0,0,0"
+                                               Foreground="#64748B"
+                                               IsHitTestVisible="False"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Campo: Contraseña -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Contrasena" Foreground="#CBD5E1" FontSize="13"/>
+                        <Grid>
+                            <TextBox Text="{Binding Password}"
+                                     PasswordChar="●"
+                                     Padding="44,12,12,12"
+                                     Height="44"
+                                     Background="#0c151a"
+                                     Foreground="White"
+                                     BorderBrush="#233c4a"
+                                     BorderThickness="1"
+                                     CornerRadius="10"
+                                     Watermark="Contraseña"
+                                     KeyDown="TxtPassword_KeyDown"/>
+                            <icon:MaterialIcon Kind="LockOutline"
+                                               Width="18" Height="18"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Left"
+                                               Margin="14,0,0,0"
+                                               Foreground="#64748B"
+                                               IsHitTestVisible="False"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Mensaje de error -->
+                    <TextBlock Text="{Binding ErrorMessage}"
+                               Foreground="#f85149" FontSize="12"
+                               IsVisible="{Binding TieneError}" TextWrapping="Wrap"
+                               Margin="0,-4,0,0"/>
+
+                    <!-- Cuenta sin confirmar: única salida self-service, ver LoginViewModel.MostrarReenviarConfirmacion -->
+                    <Border IsVisible="{Binding MostrarReenviarConfirmacion}"
+                            Background="#1a2530" CornerRadius="10"
+                            BorderBrush="#233c4a" BorderThickness="1"
+                            Padding="14">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="&#191;No te lleg&#243; el mail de confirmaci&#243;n o el link ya venci&#243;?"
+                                       Foreground="#CBD5E1" FontSize="12" TextWrapping="Wrap"/>
+                            <Button Command="{Binding ReenviarConfirmacionCommand}"
+                                    IsEnabled="{Binding !ReenviandoConfirmacion}"
+                                    Background="Transparent" BorderBrush="#13a4ec" BorderThickness="1"
+                                    Foreground="#13a4ec" FontSize="12" FontWeight="SemiBold"
+                                    Height="34" CornerRadius="8"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                    Cursor="Hand">
+                                <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                                    <TextBlock Text="Reenviando..." IsVisible="{Binding ReenviandoConfirmacion}"/>
+                                    <TextBlock Text="Reenviar mail de confirmaci&#243;n" IsVisible="{Binding !ReenviandoConfirmacion}"/>
+                                </StackPanel>
+                            </Button>
+                            <TextBlock Text="{Binding MensajeReenviarConfirmacion}"
+                                       IsVisible="{Binding TieneMensajeReenviarConfirmacion}"
+                                       Foreground="#4ade80" FontSize="11" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Botón de inicio de sesión -->
+                    <Button Command="{Binding LoginCommand}"
+                            IsEnabled="{Binding !IsLoading}"
+                            Height="44" CornerRadius="10"
+                            Background="#13a4ec" Foreground="White"
+                            FontWeight="SemiBold" FontSize="14"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Margin="0,4,0,0"
+                            IsDefault="True">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="Iniciar Sesion" VerticalAlignment="Center"/>
+                            <icon:MaterialIcon Kind="ArrowRight" Width="18" Height="18"
+                                               VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Estado / Loading -->
+                    <TextBlock Text="Conectando..."
+                               IsVisible="{Binding IsLoading}"
+                               Foreground="#94A3B8" FontSize="11"
+                               HorizontalAlignment="Center"/>
+
+                    <!-- Link recuperar contraseña -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="4" Margin="0,2,0,0">
+                        <Button x:Name="btnRecuperar" Content="&#191;Olvidaste tu contrase&#241;a?"
+                                Background="Transparent" BorderThickness="0"
+                                Foreground="#13a4ec" FontSize="12" Padding="0"
+                                Click="BtnRecuperar_Click"
+                                Cursor="Hand"/>
+                    </StackPanel>
+
+                    <!-- Link a registro -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="4" Margin="0,2,0,0">
+                        <TextBlock Text="&#191;No ten&#233;s cuenta?" Foreground="#94A3B8" FontSize="12"
+                                   VerticalAlignment="Center"/>
+                        <Button x:Name="btnRegistro" Content="Registrate"
+                                Background="Transparent" BorderThickness="0"
+                                Foreground="#13a4ec" FontSize="12" Padding="0"
+                                Click="BtnRegistro_Click"
+                                Cursor="Hand"/>
+                    </StackPanel>
+
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</hosting:DemoWindow>

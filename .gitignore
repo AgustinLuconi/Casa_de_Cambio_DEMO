@@ -5,3 +5,9 @@ node_modules/
 .env.*
 .claude/
 SESSION_LOG.md
+
+# .NET
+bin/
+obj/
+.vs/
+*.user

@@ -1,0 +1,505 @@
+<hosting:DemoWindow xmlns="https://github.com/avaloniaui"
+        xmlns:hosting="clr-namespace:SistemaCambio.Hosting"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SistemaCambio.ViewModels"
+        xmlns:icon="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+        xmlns:controls="clr-namespace:SistemaCambio.Views.Controls"
+        xmlns:converters="clr-namespace:SistemaCambio.Views.Converters"
+        x:Class="SistemaCambio.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Treasury ERP"
+        Background="{DynamicResource AppBackgroundBrush}"
+        WindowStartupLocation="CenterScreen"
+        Width="1280" MinWidth="960" Height="750" MinHeight="540">
+
+    <hosting:DemoWindow.Resources>
+        <converters:HexColorToBrushConverter x:Key="HexColorToBrushConverter"/>
+    </hosting:DemoWindow.Resources>
+
+    <hosting:DemoWindow.KeyBindings>
+        <KeyBinding Gesture="F1" Command="{Binding AbrirArbitrajeCommand}"/>
+        <KeyBinding Gesture="F2" Command="{Binding AbrirCuentasCommand}"/>
+        <KeyBinding Gesture="F3" Command="{Binding AbrirCompraCommand}"/>
+        <KeyBinding Gesture="F4" Command="{Binding AbrirVentaCommand}"/>
+        <KeyBinding Gesture="F5" Command="{Binding AbrirCreditoDebitoCommand}"/>
+        <KeyBinding Gesture="F6" Command="{Binding AbrirArqueoCommand}"/>
+        <KeyBinding Gesture="F7" Command="{Binding AbrirMovimientosCommand}"/>
+    </hosting:DemoWindow.KeyBindings>
+
+    <Grid RowDefinitions="Auto, *, Auto">
+        
+        <!-- ═══════════════════════ HEADER ═══════════════════════ -->
+        <Border Grid.Row="0" Background="{DynamicResource HeaderBackgroundBrush}" 
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="20,12">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <!-- Title/Icon removed as requested -->
+                </StackPanel>
+
+                <!-- Toolbar (responsive with horizontal scroll if screen is narrow) -->
+                <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                    <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                    <Button Classes="toolbar-btn" Command="{Binding AbrirArbitrajeCommand}" IsEnabled="{Binding !DiaCerrado}" ToolTip.Tip="Compra/Venta (F1)">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock Text="F1" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" FontSize="11"/>
+                            <TextBlock Text="Compra / Venta" FontSize="12"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="toolbar-btn" Command="{Binding AbrirCuentasCommand}" ToolTip.Tip="Cuentas (F2)">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock Text="F2" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" FontSize="11"/>
+                            <TextBlock Text="Cuentas" FontSize="12"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnToolbarCompra" Classes="toolbar-btn" Command="{Binding AbrirCompraCommand}" IsEnabled="{Binding !DiaCerrado}" ToolTip.Tip="Compra (F3)">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock Text="F3" FontWeight="Bold" Foreground="{DynamicResource SuccessBrush}" FontSize="11"/>
+                            <TextBlock Text="Compra" FontSize="12"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnToolbarVenta" Classes="toolbar-btn" Command="{Binding AbrirVentaCommand}" IsEnabled="{Binding !DiaCerrado}" ToolTip.Tip="Venta (F4)">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock Text="F4" FontWeight="Bold" Foreground="{DynamicResource DangerBrush}" FontSize="11"/>
+                            <TextBlock Text="Venta" FontSize="12"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnToolbarCreditoDebito" Classes="toolbar-btn" Command="{Binding AbrirCreditoDebitoCommand}" IsEnabled="{Binding !DiaCerrado}" ToolTip.Tip="Crédito/Débito (F5)">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock Text="F5" FontWeight="Bold" Foreground="{DynamicResource WarningBrush}" FontSize="11"/>
+                            <TextBlock Text="Créd/Déb" FontSize="12"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="toolbar-btn" Command="{Binding AbrirArqueoCommand}" ToolTip.Tip="Arqueo (F6)">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock Text="F6" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" FontSize="11"/>
+                            <TextBlock Text="Arqueo" FontSize="12"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="toolbar-btn" Command="{Binding AbrirMovimientosCommand}" ToolTip.Tip="Movimientos (F7)">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock Text="F7" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" FontSize="11"/>
+                            <TextBlock Text="Movimientos" FontSize="12"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="toolbar-btn" Click="BtnCierreCaja_Click" ToolTip.Tip="Cierre de Caja (F8)">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock Text="F8" FontWeight="Bold" Foreground="{DynamicResource WarningBrush}" FontSize="11"/>
+                            <TextBlock Text="Cierre" FontSize="12"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                </ScrollViewer>
+
+                <!-- Mi Cuenta + Historial -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <Button Classes="toolbar-btn" Click="BtnMiCuenta_Click" ToolTip.Tip="Mi Cuenta">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <icon:MaterialIcon Kind="AccountCircle" Width="16" Height="16"
+                                               Foreground="{DynamicResource AccentBrush}"/>
+                            <TextBlock Text="Mi Cuenta" FontSize="12"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnHistorial" Classes="toolbar-btn"
+                            Click="BtnHistorial_Click" ToolTip.Tip="Historial de notificaciones">
+                        <Panel>
+                            <icon:MaterialIcon Kind="Bell" Width="16" Height="16"
+                                               Foreground="{DynamicResource PrimaryTextBrush}"/>
+                            <Border x:Name="badgeHistorial"
+                                    Background="{DynamicResource DangerBrush}"
+                                    CornerRadius="6" Width="14" Height="14"
+                                    HorizontalAlignment="Right" VerticalAlignment="Top"
+                                    Margin="0,-4,-4,0" IsVisible="False">
+                                <TextBlock x:Name="txtBadgeCount" Text="0" FontSize="9"
+                                           FontWeight="Bold" Foreground="White"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Panel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ═══════════════════════ CONTENT ═══════════════════════ -->
+        <Grid Grid.Row="1" ColumnDefinitions="230, *">
+            
+            <!-- SIDEBAR -->
+            <Border Grid.Column="0" Background="{DynamicResource SidebarBackgroundBrush}" 
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
+                <ScrollViewer>
+                    <StackPanel Margin="10">
+                        <TextBlock Text="PRINCIPAL" FontSize="10" FontWeight="Bold" 
+                                   Foreground="{DynamicResource SecondaryTextBrush}" Margin="14,15,0,8"/>
+                        
+                        <Button x:Name="btnCuentas" Classes="SidebarButtonActive" Click="BtnCuentas_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <icon:MaterialIcon Kind="Bank" Width="18" Height="18"/>
+                                <TextBlock Text="Cuentas" VerticalAlignment="Center" FontSize="13"/>
+                            </StackPanel>
+                        </Button>
+
+                        <TextBlock Text="OPERACIONES" FontSize="10" FontWeight="Bold" 
+                                   Foreground="{DynamicResource SecondaryTextBrush}" Margin="14,25,0,8"/>
+                        
+                        <Button x:Name="btnCompra" Classes="SidebarButton" Click="BtnCompra_Click" IsEnabled="{Binding !DiaCerrado}">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <icon:MaterialIcon Kind="CartArrowDown" Width="18" Height="18"/>
+                                <TextBlock Text="Compra (F3)" VerticalAlignment="Center" FontSize="13"/>
+                            </StackPanel>
+                        </Button>
+                        
+                        <Button x:Name="btnVenta" Classes="SidebarButton" Click="BtnVenta_Click" IsEnabled="{Binding !DiaCerrado}">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <icon:MaterialIcon Kind="CartArrowUp" Width="18" Height="18"/>
+                                <TextBlock Text="Venta (F4)" VerticalAlignment="Center" FontSize="13"/>
+                            </StackPanel>
+                        </Button>
+                        
+                        <Button x:Name="btnArbitraje" Classes="SidebarButton" Click="BtnArbitraje_Click" IsEnabled="{Binding !DiaCerrado}">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <icon:MaterialIcon Kind="Exchange" Width="18" Height="18"/>
+                                <TextBlock Text="Compra / Venta" VerticalAlignment="Center" FontSize="13"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="btnCreditoDebito" Classes="SidebarButton" Click="BtnCreditoDebito_Click" IsEnabled="{Binding !DiaCerrado}">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <icon:MaterialIcon Kind="SwapHorizontal" Width="18" Height="18"/>
+                                <TextBlock Text="Crédito/Débito (F5)" VerticalAlignment="Center" FontSize="13"/>
+                            </StackPanel>
+                        </Button>
+
+                        <TextBlock Text="AUDITORÍA" FontSize="10" FontWeight="Bold" 
+                                   Foreground="{DynamicResource SecondaryTextBrush}" Margin="14,25,0,8"/>
+                        
+                        <Button x:Name="btnArqueo" Classes="SidebarButton" Click="BtnArqueo_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <icon:MaterialIcon Kind="Calculator" Width="18" Height="18"/>
+                                <TextBlock Text="Arqueo (F6)" VerticalAlignment="Center" FontSize="13"/>
+                            </StackPanel>
+                        </Button>
+                        
+                        <Button x:Name="btnMovimientos" Classes="SidebarButton" Click="BtnMovimientos_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <icon:MaterialIcon Kind="History" Width="18" Height="18"/>
+                                <TextBlock Text="Movimientos (F7)" VerticalAlignment="Center" FontSize="13"/>
+                            </StackPanel>
+                        </Button>
+                        
+                        <Button x:Name="btnCierreCaja" Classes="SidebarButton" Click="BtnCierreCaja_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <icon:MaterialIcon Kind="CashRegister" Width="18" Height="18"/>
+                                <TextBlock Text="Cierre de Caja (F8)" VerticalAlignment="Center" FontSize="13"/>
+                            </StackPanel>
+                        </Button>
+
+                        <TextBlock Text="SISTEMA" FontSize="10" FontWeight="Bold" 
+                                   Foreground="{DynamicResource SecondaryTextBrush}" Margin="14,25,0,8"/>
+                        
+                        <Button Classes="SidebarButton" Click="BtnReportes_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <icon:MaterialIcon Kind="ChartLine" Width="18" Height="18"/>
+                                <TextBlock Text="Reportes" VerticalAlignment="Center" FontSize="13"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Classes="SidebarButton" Click="BtnPosicionDiaria_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <icon:MaterialIcon Kind="CurrencyUsd" Width="18" Height="18"/>
+                                <TextBlock Text="Posición Diaria" VerticalAlignment="Center" FontSize="13"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Classes="SidebarButton" Click="BtnConfiguracion_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <icon:MaterialIcon Kind="Cog" Width="18" Height="18"/>
+                                <TextBlock Text="Configuración" VerticalAlignment="Center" FontSize="13"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- MAIN AREA -->
+            <Grid Grid.Column="1" Margin="24,20" RowDefinitions="Auto, Auto, *">
+                
+                <!-- Title Bar -->
+                <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,20">
+                    <TextBlock x:Name="txtMainTitle" Text="Cuentas Overview" FontSize="22" FontWeight="Bold" 
+                               Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+                        <Button Background="{DynamicResource AccentBrush}" Foreground="White" Padding="14,8"
+                                CornerRadius="8" Click="BtnNuevaCuenta_Click" Cursor="Hand"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <icon:MaterialIcon Kind="Plus" Width="16" Height="16" VerticalAlignment="Center"/>
+                                <TextBlock Text="Nueva Cuenta" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="Secondary" Padding="14,8" Click="BtnExportar_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <icon:MaterialIcon Kind="Download" Width="16" Height="16" VerticalAlignment="Center"/>
+                                <TextBlock Text="Exportar" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <!-- ACCOUNTS PANEL -->
+                <StackPanel x:Name="cuentasPanel" Grid.Row="1" Margin="0,0,0,16">
+                    <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" 
+                            BorderThickness="1" CornerRadius="10" Padding="16">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <TextBox Watermark="Buscar por ID o Nombre..." Width="250"
+                                     Text="{Binding TextoBusqueda}"/>
+                            <ComboBox MinWidth="150"
+                                      ItemsSource="{Binding TiposFiltro}"
+                                      SelectedItem="{Binding FiltroTipoSeleccionado}"/>
+                            <ComboBox MinWidth="170"
+                                      ItemsSource="{Binding MonedasFiltro}"
+                                      SelectedItem="{Binding FiltroMonedaSeleccionada}"/>
+                            <CheckBox Content="Solo con deuda" VerticalAlignment="Center"
+                                      Foreground="{DynamicResource SecondaryTextBrush}"
+                                      IsChecked="{Binding SoloConDeuda}"
+                                      ToolTip.Tip="Mostrar solo cuentas con al menos una moneda en saldo negativo"/>
+                            <Button Background="{DynamicResource HoverBackgroundBrush}" BorderThickness="1"
+                                    BorderBrush="{DynamicResource BorderBrush}" CornerRadius="6" Padding="8"
+                                    Command="{Binding LimpiarFiltrosCommand}"
+                                    ToolTip.Tip="Limpiar filtros">
+                                <icon:MaterialIcon Kind="Refresh" Width="16" Height="16"
+                                                   Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Accounts DataGrid: agrupado por sección (Efectivo / Cliente / Generales) -->
+                <DataGrid x:Name="dgCuentas" Grid.Row="2" AutoGenerateColumns="False"
+                          x:CompileBindings="False"
+                          BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="{DynamicResource BorderBrush}"
+                          HeadersVisibility="Column"
+                          IsReadOnly="True">
+                    <DataGrid.Resources>
+                        <x:Double x:Key="DataGridSortIconMinWidth">0</x:Double>
+                    </DataGrid.Resources>
+                    <DataGrid.Styles>
+                        <Style Selector="DataGridRowGroupHeader">
+                            <Setter Property="IsPropertyNameVisible" Value="False"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="FontSize" Value="13"/>
+                        </Style>
+                    </DataGrid.Styles>
+
+                    <DataGrid.Columns>
+                        <!-- ID: ancho fijo compacto con encabezado 'ID' visible -->
+                        <DataGridTemplateColumn SortMemberPath="Id" Width="60" MinWidth="50">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="ID" FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Id}" VerticalAlignment="Center" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- CUENTA: ancho reducido, solo lo necesario para nombres típicos -->
+                        <DataGridTextColumn Header="CUENTA" Binding="{Binding Nombre}" Width="165" MinWidth="100" FontWeight="SemiBold"/>
+
+                        <!-- TIPO: reducido al mínimo legible -->
+                        <DataGridTextColumn Header="TIPO" Binding="{Binding Tipo}" Width="85" MinWidth="70"/>
+
+                        <!-- SALDOS: toma todo el espacio central disponible -->
+                        <DataGridTemplateColumn Header="SALDOS" Width="*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:CompileBindings="False">
+                                    <Panel VerticalAlignment="Center" Margin="10,0">
+                                        <!-- Lista horizontal de saldos cuando existen -->
+                                        <ItemsControl ItemsSource="{Binding Saldos}"
+                                                      IsVisible="{Binding TieneSaldos}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal" Spacing="24"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:CompileBindings="False">
+                                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                                        <TextBlock Text="{Binding Moneda, StringFormat='[{0}]'}"
+                                                                   Foreground="#94a3b8"
+                                                                   FontSize="15" FontWeight="SemiBold"
+                                                                   VerticalAlignment="Center"/>
+                                                        <TextBlock Text="{Binding SaldoFormatted}"
+                                                                   Foreground="{Binding ColorHex, Converter={StaticResource HexColorToBrushConverter}}"
+                                                                   FontSize="15" FontWeight="SemiBold"
+                                                                   VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <!-- Texto sutil cuando no hay saldos -->
+                                        <TextBlock Text="Sin saldos"
+                                                   IsVisible="{Binding NoTieneSaldos}"
+                                                   Foreground="#4B5563"
+                                                   FontSize="14" FontStyle="Italic"
+                                                   VerticalAlignment="Center"/>
+                                    </Panel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- ACCIONES: botones con espaciado cómodo -->
+                        <DataGridTemplateColumn Header="" Width="185">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel x:CompileBindings="False" Orientation="Horizontal" Spacing="10"
+                                                HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                Margin="6,0">
+                                        <!-- Ver Detalles -->
+                                        <Button Background="#1A16A34A" BorderBrush="#3316A34A" BorderThickness="1"
+                                                CornerRadius="6" Padding="8,5"
+                                                Cursor="Hand" ToolTip.Tip="Ver todos los saldos de esta cuenta"
+                                                Command="{Binding #cuentasPanel.DataContext.VerDetalleCuentaCommand}"
+                                                CommandParameter="{Binding}">
+                                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                                <icon:MaterialIcon Kind="Eye" Width="13" Height="13" Foreground="{DynamicResource SuccessBrush}" VerticalAlignment="Center"/>
+                                                <TextBlock Text="Detalles" FontSize="11" Foreground="{DynamicResource SuccessBrush}" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <!-- Editar -->
+                                        <Button Classes="Secondary" Background="Transparent" Padding="6,5"
+                                                Cursor="Hand" ToolTip.Tip="Editar Cuenta"
+                                                Command="{Binding #cuentasPanel.DataContext.EditarCuentaCommand}"
+                                                CommandParameter="{Binding}">
+                                            <icon:MaterialIcon Kind="Pencil" Width="15" Height="15" Foreground="{DynamicResource AccentBrush}"/>
+                                        </Button>
+                                        <!-- Eliminar -->
+                                        <Button Classes="Danger" Background="Transparent" Padding="6,5"
+                                                Cursor="Hand" ToolTip.Tip="Eliminar Cuenta"
+                                                Command="{Binding #cuentasPanel.DataContext.EliminarCuentaCommand}"
+                                                CommandParameter="{Binding}">
+                                            <icon:MaterialIcon Kind="Delete" Width="15" Height="15" Foreground="{DynamicResource DangerBrush}"/>
+                                        </Button>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Grid>
+
+        <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+        <Border Grid.Row="2" Background="{DynamicResource SidebarBackgroundBrush}" 
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,10">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="20">
+                    <TextBlock x:Name="txtVersion" Text="Sistema v1.0.0" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                    <TextBlock Text="Datos ficticios · todo en memoria" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                    <Border x:Name="borderDiaCerrado"
+                            IsVisible="{Binding DiaCerrado}"
+                            Background="#DC262620"
+                            BorderBrush="{DynamicResource DangerBrush}"
+                            BorderThickness="1" CornerRadius="4" Padding="8,3">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <icon:MaterialIcon Kind="Lock" Width="12" Height="12"
+                                               Foreground="{DynamicResource DangerBrush}"/>
+                            <TextBlock Text="DÍA CERRADO" FontSize="10" FontWeight="Bold"
+                                       Foreground="{DynamicResource DangerBrush}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                    <TextBlock Text="Cuentas:" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                    <TextBlock Text="{Binding CuentasCount}" FontSize="11" FontWeight="Bold"
+                               Foreground="{DynamicResource PrimaryTextBrush}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Notification Panel -->
+        <controls:NotificationPanel x:Name="notificationPanel"
+                                     Grid.Row="0"
+                                     Grid.RowSpan="3"
+                                     VerticalAlignment="Top"
+                                     HorizontalAlignment="Right"/>
+
+        <!-- Panel historial de notificaciones (overlay) -->
+        <Border x:Name="panelHistorial"
+                IsVisible="False"
+                Background="{DynamicResource CardBackgroundBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1" CornerRadius="10"
+                Width="380" MaxHeight="520"
+                Grid.Row="0" Grid.RowSpan="3"
+                VerticalAlignment="Top" HorizontalAlignment="Right"
+                Margin="0,50,16,0"
+                BoxShadow="0 8 24 0 #AA000000"
+                ZIndex="100">
+            <Grid RowDefinitions="Auto, *, Auto" Margin="16">
+                <!-- Header -->
+                <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,12">
+                    <TextBlock Text="Historial de Notificaciones"
+                               FontWeight="SemiBold" FontSize="14"
+                               Foreground="{DynamicResource PrimaryTextBrush}"
+                               VerticalAlignment="Center"/>
+                    <Button Grid.Column="1" Content="Limpiar"
+                            Classes="secondary-btn"
+                            FontSize="11" Padding="8,4"
+                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                            Click="BtnLimpiarHistorial_Click"/>
+                </Grid>
+
+                <!-- Lista -->
+                <ScrollViewer Grid.Row="1" MaxHeight="400">
+                    <ItemsControl x:Name="icHistorial">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:CompileBindings="False">
+                                <Border BorderBrush="{DynamicResource BorderBrush}"
+                                        BorderThickness="0,0,0,1"
+                                        Padding="0,8">
+                                    <Grid ColumnDefinitions="8, *">
+                                        <Border Grid.Column="0"
+                                                Width="4" CornerRadius="2"
+                                                Background="{Binding ColorIndicador}"
+                                                VerticalAlignment="Stretch"
+                                                Margin="0,2,8,2"/>
+                                        <StackPanel Grid.Column="1" Spacing="2">
+                                            <Grid ColumnDefinitions="*, Auto">
+                                                <TextBlock Text="{Binding Title}"
+                                                           FontWeight="SemiBold" FontSize="12"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}"/>
+                                                <TextBlock Grid.Column="1"
+                                                           Text="{Binding Timestamp, StringFormat='{}{0:HH:mm}'}"
+                                                           FontSize="10"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}"
+                                                           VerticalAlignment="Center"/>
+                                            </Grid>
+                                            <TextBlock Text="{Binding Message}"
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                                       IsVisible="{Binding TieneMessage}"
+                                                       TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Sin notificaciones -->
+                <TextBlock Grid.Row="2"
+                           x:Name="txtSinNotificaciones"
+                           Text="Sin notificaciones recientes"
+                           FontSize="12"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
+                           HorizontalAlignment="Center"
+                           Margin="0,12,0,4"
+                           IsVisible="False"/>
+            </Grid>
+        </Border>
+    </Grid>
+</hosting:DemoWindow>

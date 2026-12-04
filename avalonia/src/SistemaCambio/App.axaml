@@ -1,0 +1,335 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:icon="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             x:Class="SistemaCambio.App"
+             RequestedThemeVariant="Dark">
+    
+    <Application.Resources>
+        <ResourceDictionary>
+            <x:Double x:Key="DataGridSortIconMinWidth">0</x:Double>
+            <ResourceDictionary.ThemeDictionaries>
+                <!-- TEMA OSCURO — Paleta Navy Corporativa -->
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#0C0F17"/>
+                    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#0F1623"/>
+                    <SolidColorBrush x:Key="HeaderBackgroundBrush" Color="#0F1623"/>
+                    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#141924"/>
+                    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#0F1623"/>
+                    <SolidColorBrush x:Key="BorderBrush" Color="#1F2937"/>
+                    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#F1F5F9"/>
+                    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#64748B"/>
+                    <SolidColorBrush x:Key="HoverBackgroundBrush" Color="#1E293B"/>
+                    <!-- Accent Colors -->
+                    <SolidColorBrush x:Key="AccentBrush" Color="#3B82F6"/>
+                    <SolidColorBrush x:Key="AccentHoverBrush" Color="#2563EB"/>
+                    <SolidColorBrush x:Key="SuccessBrush" Color="#16A34A"/>
+                    <SolidColorBrush x:Key="SuccessHoverBrush" Color="#15803D"/>
+                    <SolidColorBrush x:Key="DangerBrush" Color="#DC2626"/>
+                    <SolidColorBrush x:Key="DangerHoverBrush" Color="#B91C1C"/>
+                    <SolidColorBrush x:Key="WarningBrush" Color="#D97706"/>
+                    <SolidColorBrush x:Key="MutedAccentBrush" Color="#1E3A5F"/>
+                </ResourceDictionary>
+                
+                <!-- TEMA CLARO -->
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F8FAFC"/>
+                    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="HeaderBackgroundBrush" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="BorderBrush" Color="#E2E8F0"/>
+                    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#0F172A"/>
+                    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#64748B"/>
+                    <SolidColorBrush x:Key="HoverBackgroundBrush" Color="#F1F5F9"/>
+                    <SolidColorBrush x:Key="AccentBrush" Color="#2563EB"/>
+                    <SolidColorBrush x:Key="AccentHoverBrush" Color="#1D4ED8"/>
+                    <SolidColorBrush x:Key="SuccessBrush" Color="#16A34A"/>
+                    <SolidColorBrush x:Key="SuccessHoverBrush" Color="#15803D"/>
+                    <SolidColorBrush x:Key="DangerBrush" Color="#DC2626"/>
+                    <SolidColorBrush x:Key="DangerHoverBrush" Color="#B91C1C"/>
+                    <SolidColorBrush x:Key="WarningBrush" Color="#D97706"/>
+                    <SolidColorBrush x:Key="MutedAccentBrush" Color="#DBEAFE"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+    
+    <Application.Styles>
+        <FluentTheme />
+        <icon:MaterialIconStyles />
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!--           SIDEBAR NAVIGATION               -->
+        <!-- ═══════════════════════════════════════════ -->
+        
+        <Style Selector="Button.SidebarButton">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="Margin" Value="4,1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+        </Style>
+        <Style Selector="Button.SidebarButton:pointerover">
+            <Setter Property="Background" Value="{DynamicResource HoverBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+        </Style>
+        
+        <Style Selector="Button.SidebarButtonActive">
+            <Setter Property="Background" Value="{DynamicResource MutedAccentBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="Margin" Value="4,1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+        </Style>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!--              TOOLBAR BUTTONS               -->
+        <!-- ═══════════════════════════════════════════ -->
+
+        <Style Selector="Button.toolbar-btn">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.toolbar-btn:pointerover">
+            <Setter Property="Background" Value="{DynamicResource HoverBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+        </Style>
+        <Style Selector="Button.toolbar-btn:pressed">
+            <Setter Property="Background" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="RenderTransform" Value="scale(0.98)"/>
+        </Style>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!--              FORM CONTROLS                 -->
+        <!-- ═══════════════════════════════════════════ -->
+
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="10,8"/>
+        </Style>
+        <Style Selector="TextBox:focus">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+        </Style>
+        <Style Selector="TextBox:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+        </Style>
+        <Style Selector="TextBox[IsReadOnly=True]">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+        </Style>
+
+        <Style Selector="ComboBox">
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="10,8"/>
+        </Style>
+
+        <!-- AutoCompleteBox de cuentas (Compra/Venta): rojo = lado divisa, verde = caja ARS.
+             Los colores van sobre el TextBox interno del template porque Background
+             directo sobre el AutoCompleteBox no llega; Fluent repinta el fondo en
+             hover/focus vía Border#PART_BorderElement, de ahí los selectores anidados. -->
+        <Style Selector="AutoCompleteBox.cuentaRoja /template/ TextBox#PART_TextBox">
+            <Setter Property="Background" Value="#CC0000"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#990000"/>
+            <Setter Property="CaretBrush" Value="White"/>
+        </Style>
+        <Style Selector="AutoCompleteBox.cuentaRoja /template/ TextBox#PART_TextBox:pointerover">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="AutoCompleteBox.cuentaRoja /template/ TextBox#PART_TextBox:focus">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="AutoCompleteBox.cuentaRoja /template/ TextBox#PART_TextBox:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="#CC0000"/>
+        </Style>
+        <Style Selector="AutoCompleteBox.cuentaRoja /template/ TextBox#PART_TextBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="#CC0000"/>
+            <Setter Property="BorderBrush" Value="#990000"/>
+        </Style>
+
+        <Style Selector="AutoCompleteBox.cuentaVerde /template/ TextBox#PART_TextBox">
+            <Setter Property="Background" Value="#005500"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#003300"/>
+            <Setter Property="CaretBrush" Value="White"/>
+        </Style>
+        <Style Selector="AutoCompleteBox.cuentaVerde /template/ TextBox#PART_TextBox:pointerover">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="AutoCompleteBox.cuentaVerde /template/ TextBox#PART_TextBox:focus">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="AutoCompleteBox.cuentaVerde /template/ TextBox#PART_TextBox:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="#005500"/>
+        </Style>
+        <Style Selector="AutoCompleteBox.cuentaVerde /template/ TextBox#PART_TextBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="#005500"/>
+            <Setter Property="BorderBrush" Value="#003300"/>
+        </Style>
+
+        <Style Selector="DatePicker">
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+        </Style>
+
+        <Style Selector="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+        </Style>
+        <Style Selector="CheckBox:checked">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+        </Style>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!--              ACTION BUTTONS                -->
+        <!-- ═══════════════════════════════════════════ -->
+
+        <Style Selector="Button.Primary">
+            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.Primary:pointerover">
+            <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}"/>
+        </Style>
+
+        <Style Selector="Button.Success">
+            <Setter Property="Background" Value="{DynamicResource SuccessBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.Success:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SuccessHoverBrush}"/>
+        </Style>
+
+        <Style Selector="Button.Danger">
+            <Setter Property="Background" Value="{DynamicResource DangerBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.Danger:pointerover">
+            <Setter Property="Background" Value="{DynamicResource DangerHoverBrush}"/>
+        </Style>
+
+        <Style Selector="Button.Secondary">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.Secondary:pointerover">
+            <Setter Property="Background" Value="{DynamicResource HoverBackgroundBrush}"/>
+        </Style>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!--             GLOBAL LAYOUT                  -->
+        <!-- ═══════════════════════════════════════════ -->
+
+        <Style Selector="Window">
+            <Setter Property="Background" Value="{DynamicResource AppBackgroundBrush}"/>
+        </Style>
+        
+        <Style Selector="TextBlock.Title">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+        </Style>
+        <Style Selector="TextBlock.Subtitle">
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+        </Style>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!--              DATA GRID                     -->
+        <!-- ═══════════════════════════════════════════ -->
+
+        <Style Selector="DataGrid">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+            <Setter Property="RowBackground" Value="{DynamicResource CardBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="CornerRadius" Value="8"/>
+        </Style>
+        <Style Selector="DataGridColumnHeader">
+            <Setter Property="Background" Value="{DynamicResource SidebarBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="12,10"/>
+        </Style>
+        <Style Selector="DataGridRow">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+        </Style>
+        <Style Selector="DataGridRow:pointerover">
+            <Setter Property="Background" Value="{DynamicResource HoverBackgroundBrush}"/>
+        </Style>
+        <Style Selector="DataGridCell">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="Padding" Value="12,8"/>
+        </Style>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!--             CARD / BORDER                  -->
+        <!-- ═══════════════════════════════════════════ -->
+
+        <Style Selector="Border.Card">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        
+        <!-- ═══════════════════════════════════════════ -->
+        <!--              TAB ITEMS                     -->
+        <!-- ═══════════════════════════════════════════ -->
+
+        <Style Selector="TabItem">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+        </Style>
+        <Style Selector="TabItem:selected">
+            <Setter Property="Background" Value="{DynamicResource SidebarBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+        </Style>
+
+    </Application.Styles>
+</Application>

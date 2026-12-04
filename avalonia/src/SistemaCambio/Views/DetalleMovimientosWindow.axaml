@@ -1,0 +1,309 @@
+<hosting:DemoWindow xmlns="https://github.com/avaloniaui"
+        xmlns:hosting="clr-namespace:SistemaCambio.Hosting"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:icon="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+        xmlns:controls="clr-namespace:SistemaCambio.Views.Controls"
+        x:Class="SistemaCambio.Views.DetalleMovimientosWindow"
+        x:CompileBindings="False"
+        Title="Movimientos y Operaciones"
+        Width="1260" MinWidth="900" Height="720" MinHeight="480"
+        WindowStartupLocation="CenterOwner"
+        CanResize="True"
+        Background="{DynamicResource AppBackgroundBrush}">
+
+    <hosting:DemoWindow.Styles>
+        <Style Selector="DataGrid.dense-grid DataGridColumnHeader">
+            <Setter Property="Padding" Value="8,2"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="MinHeight" Value="24"/>
+        </Style>
+        <Style Selector="DataGrid.dense-grid DataGridCell">
+            <Setter Property="Padding" Value="6,2"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="MinHeight" Value="22"/>
+        </Style>
+        <Style Selector="DataGrid.dense-grid DataGridRow">
+            <Setter Property="MinHeight" Value="22"/>
+        </Style>
+        <Style Selector="DatePicker.dense-filter">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="FontSize" Value="11"/>
+        </Style>
+        <Style Selector="ComboBox.dense-filter">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="8,2"/>
+        </Style>
+        <Style Selector="TextBox.dense-filter">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="8,2"/>
+        </Style>
+        <Style Selector="Button.dense-filter">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="12,0"/>
+        </Style>
+    </hosting:DemoWindow.Styles>
+
+    <Grid RowDefinitions="Auto, *, Auto" Margin="12">
+
+        <controls:NotificationPanel x:Name="notificationPanel"
+                                    Grid.RowSpan="3"
+                                    VerticalAlignment="Top"
+                                    HorizontalAlignment="Right"
+                                    ZIndex="100"/>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{DynamicResource CardBackgroundBrush}"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                CornerRadius="8" Padding="10,6" Margin="0,0,0,8">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <icon:MaterialIcon Kind="History" Foreground="{DynamicResource AccentBrush}" Width="18" Height="18"/>
+                <TextBlock Text="Movimientos y Operaciones" FontWeight="SemiBold" FontSize="13"
+                           Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Tabs -->
+        <TabControl Grid.Row="1" Background="Transparent">
+            <TabControl.Styles>
+                <Style Selector="TabItem">
+                    <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+                    <Setter Property="Padding" Value="14,6"/>
+                    <Setter Property="FontSize" Value="12"/>
+                    <Setter Property="MinHeight" Value="28"/>
+                </Style>
+                <Style Selector="TabItem:selected">
+                    <Setter Property="Background" Value="{DynamicResource SidebarBackgroundBrush}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+                </Style>
+            </TabControl.Styles>
+
+            <!-- Tab 1: Movimientos -->
+            <TabItem Header="Movimientos por Cuenta">
+                <Grid Margin="0,6,0,0" RowDefinitions="Auto, *, Auto">
+
+                    <!-- Filters -->
+                    <Border Grid.Row="0" Background="{DynamicResource SidebarBackgroundBrush}"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                            CornerRadius="8" Padding="10,6" Margin="0,0,0,8">
+                        <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="Auto, *, 16, Auto, *, 16, Auto, 140">
+
+                            <!-- Row 0: Cuenta, Cuenta Externa, Moneda -->
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Cuenta" VerticalAlignment="Center"
+                                       FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,8,6"/>
+                            <ComboBox x:Name="cmbCuenta" Grid.Row="0" Grid.Column="1"
+                                      Classes="dense-filter"
+                                      HorizontalAlignment="Stretch" Margin="0,0,0,6"
+                                      ItemsSource="{Binding CuentasFiltro}"
+                                      SelectedItem="{Binding CuentaSeleccionada}"/>
+
+                            <TextBlock Grid.Row="0" Grid.Column="3" Text="Cuenta Externa" VerticalAlignment="Center"
+                                       FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,8,6"/>
+                            <ComboBox x:Name="cmbCuentaExterna" Grid.Row="0" Grid.Column="4"
+                                      Classes="dense-filter"
+                                      HorizontalAlignment="Stretch" Margin="0,0,0,6"
+                                      ItemsSource="{Binding CuentasExternaFiltro}"
+                                      SelectedItem="{Binding CuentaExternaSeleccionada}"/>
+
+                            <TextBlock Grid.Row="0" Grid.Column="6" Text="Moneda" VerticalAlignment="Center"
+                                       FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,8,6"/>
+                            <ComboBox x:Name="cmbMoneda" Grid.Row="0" Grid.Column="7"
+                                      Classes="dense-filter" HorizontalAlignment="Stretch" Margin="0,0,0,6"
+                                      ItemsSource="{Binding MonedasFiltro}"
+                                      SelectedItem="{Binding MonedaSeleccionada}"/>
+
+                            <!-- Row 1: Rango de fechas -->
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Desde" VerticalAlignment="Center"
+                                       FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,8,0"/>
+                            <DatePicker x:Name="dpDesde" Grid.Row="1" Grid.Column="1"
+                                        Classes="dense-filter"
+                                        HorizontalAlignment="Stretch"
+                                        SelectedDate="{Binding FechaDesde}"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="3" Text="Hasta" VerticalAlignment="Center"
+                                       FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,8,0"/>
+                            <DatePicker x:Name="dpHasta" Grid.Row="1" Grid.Column="4"
+                                        Classes="dense-filter"
+                                        HorizontalAlignment="Stretch"
+                                        SelectedDate="{Binding FechaHasta}"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- DataGrid movimientos -->
+                    <DataGrid Grid.Row="1" x:Name="dgMovimientos" AutoGenerateColumns="False"
+                              Classes="dense-grid"
+                              BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}"
+                              GridLinesVisibility="All"
+                              HorizontalGridLinesBrush="{DynamicResource BorderBrush}"
+                              VerticalGridLinesBrush="{DynamicResource BorderBrush}"
+                              HeadersVisibility="Column"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Auto"
+                              RowHeight="22" ColumnHeaderHeight="25"
+                              FontSize="11"
+                              IsReadOnly="True"
+                              ItemsSource="{Binding Movimientos}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="FECHA"
+                                                Binding="{Binding Fecha, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}"
+                                                Width="Auto" MinWidth="110"/>
+                            <DataGridTextColumn Header="CÓDIGO" Binding="{Binding CodigoOperacion}"
+                                                Width="Auto" MinWidth="85"/>
+                            <DataGridTextColumn Header="OPERACIÓN" Binding="{Binding TipoOperacion}"
+                                                Width="Auto" MinWidth="90"/>
+                            <DataGridTextColumn Header="CUENTA" Binding="{Binding CuentaNombre}"
+                                                Width="Auto" MinWidth="110"/>
+                            <DataGridTextColumn Header="MON." Binding="{Binding Moneda}"
+                                                Width="Auto" MinWidth="48"/>
+                            <DataGridTextColumn Header="DÉBITO"
+                                                Binding="{Binding Debito, StringFormat='{}{0:N2}'}"
+                                                Width="Auto" MinWidth="90"/>
+                            <DataGridTextColumn Header="CRÉDITO"
+                                                Binding="{Binding Credito, StringFormat='{}{0:N2}'}"
+                                                Width="Auto" MinWidth="90"/>
+                            <DataGridTemplateColumn Header="OBSERVACIONES" Width="*" MinWidth="120">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate x:CompileBindings="False">
+                                        <TextBlock Text="{Binding Observaciones}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Padding="6,2"
+                                                   FontSize="11"
+                                                   VerticalAlignment="Center"
+                                                   ToolTip.Tip="{Binding Observaciones}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Footer del tab -->
+                    <Grid Grid.Row="2" ColumnDefinitions="*, Auto, Auto, Auto" Margin="0,8,0,0">
+                        <TextBlock Grid.Column="0" x:Name="txtResultados" Text="{Binding TextoResultados}"
+                                   FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center"/>
+                        <Button Grid.Column="1" Content="Exportar PDF" Classes="Secondary dense-filter"
+                                Margin="0,0,8,0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                Click="BtnExportarMovimientosPdf_Click"/>
+                        <Button Grid.Column="2" Content="Exportar Excel" Classes="Secondary dense-filter"
+                                Margin="0,0,8,0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                Click="BtnExportarMovimientosCsv_Click"/>
+                        <Button Grid.Column="3" Classes="Primary dense-filter"
+                                IsDefault="True"
+                                Command="{Binding BuscarCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <icon:MaterialIcon Kind="Magnify" Width="14" Height="14" VerticalAlignment="Center"/>
+                                <TextBlock Text="Buscar" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 2: Operaciones (con anulación) -->
+            <TabItem Header="Operaciones">
+                <Grid Margin="0,6,0,0" RowDefinitions="Auto, *">
+
+                    <!-- Filtros -->
+                    <Border Grid.Row="0" Background="{DynamicResource SidebarBackgroundBrush}"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                            CornerRadius="8" Padding="10,6" Margin="0,0,0,8">
+                        <StackPanel Spacing="6">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBlock Text="Desde:" VerticalAlignment="Center" FontSize="11"
+                                           Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                <DatePicker x:Name="dpDesdeOp" Classes="dense-filter" SelectedDate="{Binding FechaDesdeOp}"/>
+                                <TextBlock Text="Hasta:" VerticalAlignment="Center" FontSize="11"
+                                           Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                <DatePicker x:Name="dpHastaOp" Classes="dense-filter" SelectedDate="{Binding FechaHastaOp}"/>
+                                <Button Content="Generar" Classes="Primary dense-filter"
+                                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                        Command="{Binding GenerarCommand}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBlock Text="Tipo:" VerticalAlignment="Center" FontSize="11"
+                                           Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                <ComboBox Classes="dense-filter" Width="140" ItemsSource="{Binding TiposOperacionFiltro}"
+                                          SelectedItem="{Binding TipoOperacionSeleccionado}"/>
+                                <TextBlock Text="Cuenta:" VerticalAlignment="Center" FontSize="11"
+                                           Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                <ComboBox Classes="dense-filter" Width="160" ItemsSource="{Binding CuentasOpFiltro}"
+                                          SelectedItem="{Binding CuentaOpSeleccionada}"/>
+                                <TextBlock Text="Estado:" VerticalAlignment="Center" FontSize="11"
+                                           Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                <ComboBox Classes="dense-filter" Width="120" ItemsSource="{Binding EstadosFiltro}"
+                                          SelectedItem="{Binding EstadoSeleccionado}"/>
+                                <TextBlock Text="Código:" VerticalAlignment="Center" FontSize="11"
+                                           Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                <TextBox Classes="dense-filter" Width="110" Watermark="ej. 00023" Text="{Binding CodigoOperacionBusqueda}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- DataGrid operaciones -->
+                    <DataGrid Grid.Row="1" x:Name="dgOperaciones" AutoGenerateColumns="False"
+                              Classes="dense-grid"
+                              BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}"
+                              GridLinesVisibility="All"
+                              HorizontalGridLinesBrush="{DynamicResource BorderBrush}"
+                              VerticalGridLinesBrush="{DynamicResource BorderBrush}"
+                              HeadersVisibility="Column"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Auto"
+                              RowHeight="22" ColumnHeaderHeight="25"
+                              FontSize="11"
+                              IsReadOnly="True"
+                              ItemsSource="{Binding Operaciones}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="CÓDIGO" Binding="{Binding CodigoOperacion}" Width="Auto" MinWidth="85"/>
+                            <DataGridTextColumn Header="FECHA"
+                                                Binding="{Binding Fecha, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}"
+                                                Width="Auto" MinWidth="120"/>
+                            <DataGridTextColumn Header="TIPO" Binding="{Binding TipoOperacion}" Width="Auto" MinWidth="95"/>
+                            <DataGridTextColumn Header="MONTO ORIGEN"
+                                                Binding="{Binding MontoTotalOrigen, StringFormat='{}{0:N2}'}"
+                                                Width="Auto" MinWidth="95"/>
+                            <DataGridTextColumn Header="MONTO DESTINO"
+                                                Binding="{Binding MontoTotalDestino, StringFormat='{}{0:N2}'}"
+                                                Width="Auto" MinWidth="95"/>
+                            <DataGridTextColumn Header="OBSERVACIONES" Binding="{Binding Observaciones}" Width="*" MinWidth="120"/>
+                            <DataGridTextColumn Header="ESTADO" Binding="{Binding EstadoDisplay}" Width="Auto" MinWidth="80"/>
+                            <DataGridTemplateColumn Header="" Width="75">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="Anular"
+                                                Tag="{Binding}"
+                                                IsEnabled="{Binding PuedeAnular}"
+                                                IsVisible="{Binding PuedeAnular}"
+                                                FontSize="10"
+                                                Padding="6,1"
+                                                Height="20"
+                                                Background="{DynamicResource DangerBrush}"
+                                                Foreground="White"
+                                                CornerRadius="4"
+                                                Click="BtnAnular_Click"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <!-- Footer -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+            <Button Content="Cerrar" Classes="Secondary dense-filter"
+                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                    Click="BtnCancelar_Click"/>
+        </StackPanel>
+    </Grid>
+</hosting:DemoWindow>
