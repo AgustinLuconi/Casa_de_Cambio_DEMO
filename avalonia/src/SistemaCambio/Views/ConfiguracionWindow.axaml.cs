@@ -1,4 +1,3 @@
-using SistemaCambio.Hosting;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -16,7 +15,7 @@ using System;
 
 namespace SistemaCambio.Views
 {
-    public partial class ConfiguracionWindow : DemoWindow
+    public partial class ConfiguracionWindow : Window
     {
         private readonly ConfiguracionViewModel _viewModel;
 

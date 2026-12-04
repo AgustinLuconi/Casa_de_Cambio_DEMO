@@ -1,4 +1,3 @@
-using SistemaCambio.Hosting;
 using System;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -13,7 +12,7 @@ using SistemaCambio.Views.Helpers;
 
 namespace SistemaCambio.Views
 {
-    public partial class ArbitrajeWindow : DemoWindow
+    public partial class ArbitrajeWindow : Window
     {
         private readonly Control[] _orden;
 

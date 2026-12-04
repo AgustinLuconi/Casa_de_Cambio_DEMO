@@ -1,5 +1,6 @@
 using System;
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core;
 using Avalonia.Data.Core.Plugins;
@@ -7,7 +8,6 @@ using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.DependencyInjection;
 using SistemaCambio.ApiClient;
 using SistemaCambio.Demo;
-using SistemaCambio.Hosting;
 using SistemaCambio.Services;
 using SistemaCambio.ViewModels;
 using SistemaCambio.Views;
@@ -32,11 +32,9 @@ public partial class App : Application
 
         DisableAvaloniaDataAnnotationValidation();
 
-        // En el navegador no hay ventanas nativas: toda la app vive en una vista única
-        // (WindowHost) que muestra el login, la ventana principal y los paneles modales.
-        if (ApplicationLifetime is ISingleViewApplicationLifetime single)
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            single.MainView = new WindowHost();
+            desktop.ShutdownMode = ShutdownMode.OnExplicitShutdown;
             MostrarLogin();
         }
 
@@ -46,18 +44,24 @@ public partial class App : Application
     /// <summary>Muestra el login; al ingresar con éxito pasa a la ventana principal.</summary>
     public static void MostrarLogin()
     {
+        if (Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop) return;
+        var anterior = desktop.MainWindow;
         Services.GetRequiredService<DemoStore>().Reset();
         Services.GetRequiredService<AuthTokenStore>().Clear();
 
         var login = new LoginWindow();
+        desktop.MainWindow = login;
         login.Closed += (_, _) =>
         {
-            if (!login.LoginExitoso) { MostrarLogin(); return; }
+            if (!login.LoginExitoso) { desktop.Shutdown(); return; }
             var apiClient = Services.GetRequiredService<ICasaCambioApiClient>();
             var main = new MainWindow { DataContext = new MainWindowViewModel(apiClient) };
-            WindowHost.Current.MostrarRaiz(main, ocuparTodo: true);
+            main.Closed += (_, _) => { if (desktop.MainWindow == main) desktop.Shutdown(); };
+            desktop.MainWindow = main;
+            main.Show();
         };
-        WindowHost.Current.MostrarRaiz(login, ocuparTodo: false);
+        login.Show();
+        anterior?.Close();
     }
 
     private static void DisableAvaloniaDataAnnotationValidation()

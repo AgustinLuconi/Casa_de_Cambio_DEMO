@@ -1,4 +1,3 @@
-using SistemaCambio.Hosting;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -12,7 +11,7 @@ using SistemaCambio.Views.Helpers;
 
 namespace SistemaCambio.Views
 {
-    public partial class PosicionDiariaWindow : DemoWindow
+    public partial class PosicionDiariaWindow : Window
     {
         public PosicionDiariaWindow()
         {

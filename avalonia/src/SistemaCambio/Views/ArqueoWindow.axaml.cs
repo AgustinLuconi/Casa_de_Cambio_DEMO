@@ -1,4 +1,3 @@
-using SistemaCambio.Hosting;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Microsoft.Extensions.DependencyInjection;
@@ -9,7 +8,7 @@ using SistemaCambio.Views.Helpers;
 
 namespace SistemaCambio.Views
 {
-    public partial class ArqueoWindow : DemoWindow
+    public partial class ArqueoWindow : Window
     {
         public ArqueoWindow()
         {

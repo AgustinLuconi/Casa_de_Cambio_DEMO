@@ -1,4 +1,3 @@
-using SistemaCambio.Hosting;
 using System;
 using System.IO;
 using Avalonia.Controls;
@@ -13,7 +12,7 @@ using SistemaCambio.Views.Helpers;
 
 namespace SistemaCambio.Views
 {
-    public partial class DetalleMovimientosWindow : DemoWindow
+    public partial class DetalleMovimientosWindow : Window
     {
         private readonly DetalleMovimientosViewModel _viewModel;
 

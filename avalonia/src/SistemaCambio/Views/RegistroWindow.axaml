@@ -1,5 +1,4 @@
-<hosting:DemoWindow xmlns="https://github.com/avaloniaui"
-        xmlns:hosting="clr-namespace:SistemaCambio.Hosting"
+<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:icon="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
         xmlns:vm="using:SistemaCambio.ViewModels"
@@ -200,4 +199,4 @@
             </StackPanel>
         </Border>
     </Grid>
-</hosting:DemoWindow>
+</Window>

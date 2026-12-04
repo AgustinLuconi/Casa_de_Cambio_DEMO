@@ -6,7 +6,7 @@ using SistemaCambio.ApiClient;
 namespace SistemaCambio.Demo;
 
 /// <summary>
-/// Implementación en memoria de <see cref="ICasaCambioApiClient"/> para la demo del navegador.
+/// Implementación en memoria de <see cref="ICasaCambioApiClient"/> para la demo (sin servidor).
 /// No hace ninguna llamada de red: delega todo en <see cref="DemoStore"/>. Acepta cualquier
 /// credencial y mantiene las reglas contables de la aplicación real.
 /// </summary>

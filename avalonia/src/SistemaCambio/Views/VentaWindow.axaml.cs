@@ -1,4 +1,3 @@
-using SistemaCambio.Hosting;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -13,7 +12,7 @@ using System;
 
 namespace SistemaCambio.Views
 {
-    public partial class VentaWindow : DemoWindow
+    public partial class VentaWindow : Window
     {
         private readonly Control[] _orden;
         private bool _actualizandoDesdeCombo;

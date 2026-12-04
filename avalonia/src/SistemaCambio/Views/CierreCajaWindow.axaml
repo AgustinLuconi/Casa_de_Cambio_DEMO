@@ -1,5 +1,4 @@
-<hosting:DemoWindow xmlns="https://github.com/avaloniaui"
-        xmlns:hosting="clr-namespace:SistemaCambio.Hosting"
+<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:icon="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
         xmlns:controls="clr-namespace:SistemaCambio.Views.Controls"
@@ -12,15 +11,15 @@
         CanResize="True"
         Background="{DynamicResource AppBackgroundBrush}">
 
-    <hosting:DemoWindow.Resources>
+    <Window.Resources>
         <converters:SinDiferenciasToBrushConverter x:Key="SinDiferenciasToBrushConverter"/>
         <converters:CerradoToBackgroundBrushConverter x:Key="CerradoToBackgroundBrushConverter"/>
         <converters:CerradoToBorderBrushConverter x:Key="CerradoToBorderBrushConverter"/>
         <converters:CerradoToEstadoTextoBrushConverter x:Key="CerradoToEstadoTextoBrushConverter"/>
         <converters:HexColorToBrushConverter x:Key="HexColorToBrushConverter"/>
-    </hosting:DemoWindow.Resources>
+    </Window.Resources>
 
-    <hosting:DemoWindow.Styles>
+    <Window.Styles>
         <Style Selector="DataGrid.dense-grid DataGridColumnHeader">
             <Setter Property="Padding" Value="8,2"/>
             <Setter Property="FontSize" Value="11"/>
@@ -35,7 +34,7 @@
         <Style Selector="DataGrid.dense-grid DataGridRow">
             <Setter Property="MinHeight" Value="22"/>
         </Style>
-    </hosting:DemoWindow.Styles>
+    </Window.Styles>
 
     <Grid RowDefinitions="Auto, *, Auto" Margin="14">
         
@@ -276,4 +275,4 @@
                                          HorizontalAlignment="Right"
                                          ZIndex="100"/>
     </Grid>
-</hosting:DemoWindow>
+</Window>

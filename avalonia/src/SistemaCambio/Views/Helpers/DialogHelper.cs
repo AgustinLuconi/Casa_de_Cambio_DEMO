@@ -1,4 +1,3 @@
-using SistemaCambio.Hosting;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -8,11 +7,11 @@ namespace SistemaCambio.Views.Helpers
 {
     public static class DialogHelper
     {
-        public static async Task<bool> ConfirmarAsync(DemoWindow owner, string titulo, string mensaje,
+        public static async Task<bool> ConfirmarAsync(Window owner, string titulo, string mensaje,
             string textoBtnConfirmar = "Continuar", string textoBtnCancelar = "Cancelar",
             bool destructivo = false)
         {
-            var dialog = new DemoWindow
+            var dialog = new Window
             {
                 Title = titulo,
                 Width = 480,
@@ -68,9 +67,9 @@ namespace SistemaCambio.Views.Helpers
             return continuar;
         }
 
-        public static async Task MensajeAsync(DemoWindow owner, string titulo, string mensaje)
+        public static async Task MensajeAsync(Window owner, string titulo, string mensaje)
         {
-            var dialog = new DemoWindow
+            var dialog = new Window
             {
                 Title = titulo,
                 Width = 480,

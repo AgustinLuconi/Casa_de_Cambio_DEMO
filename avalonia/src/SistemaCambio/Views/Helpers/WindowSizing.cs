@@ -1,14 +1,19 @@
-using SistemaCambio.Hosting;
+using Avalonia.Controls;
+using System;
 
 namespace SistemaCambio.Views.Helpers
 {
     public static class WindowSizing
     {
-        // En el navegador no hay pantallas múltiples ni área de trabajo del sistema operativo:
-        // WindowHost ya limita cada panel modal al área visible del navegador. Se conserva el
-        // método para no tocar las ventanas que lo invocan.
-        public static void AjustarAEspacioDisponible(DemoWindow window, double margen = 0.92)
+        /// <summary>Limita el tamaño de la ventana al área de trabajo de la pantalla (margen = fracción máxima).</summary>
+        public static void AjustarAEspacioDisponible(Window window, double margen = 0.92)
         {
+            var screen = window.Screens?.Primary;
+            if (screen is null) return;
+            var area = screen.WorkingArea;
+            var escala = screen.Scaling;
+            window.MaxWidth = Math.Floor(area.Width / escala * margen);
+            window.MaxHeight = Math.Floor(area.Height / escala * margen);
         }
     }
 }

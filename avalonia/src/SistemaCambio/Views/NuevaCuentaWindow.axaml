@@ -1,5 +1,4 @@
-<hosting:DemoWindow xmlns="https://github.com/avaloniaui"
-        xmlns:hosting="clr-namespace:SistemaCambio.Hosting"
+<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:icon="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
         xmlns:controls="clr-namespace:SistemaCambio.Views.Controls"
@@ -13,9 +12,9 @@
         CanResize="True"
         Background="{DynamicResource AppBackgroundBrush}">
 
-    <hosting:DemoWindow.Resources>
+    <Window.Resources>
         <converters:MontoConverter x:Key="MontoConverter"/>
-    </hosting:DemoWindow.Resources>
+    </Window.Resources>
 
     <Grid RowDefinitions="Auto, Auto, Auto, *, Auto" Margin="20">
         
@@ -114,4 +113,4 @@
                                          HorizontalAlignment="Right"
                                          ZIndex="100"/>
     </Grid>
-</hosting:DemoWindow>
+</Window>

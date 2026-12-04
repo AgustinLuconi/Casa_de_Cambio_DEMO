@@ -3,7 +3,7 @@ using CasaCambio.Shared.DTOs;
 namespace SistemaCambio.Demo;
 
 /// <summary>
-/// Base de datos de la demo: todo vive en memoria del navegador, con datos ficticios que se
+/// Base de datos de la demo: todo vive en memoria, con datos ficticios que se
 /// regeneran al recargar la página. Aplica las mismas reglas contables que la app real:
 /// partida doble por operación, saldos de caja Efectivo nunca negativos, límites de deuda
 /// para cuentas Cliente, anulación por contra-asiento, PPP y cierre de caja diario.

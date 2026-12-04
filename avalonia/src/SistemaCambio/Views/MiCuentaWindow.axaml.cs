@@ -1,4 +1,3 @@
-using SistemaCambio.Hosting;
 using Avalonia.Controls;
 using Microsoft.Extensions.DependencyInjection;
 using SistemaCambio.ApiClient;
@@ -6,7 +5,7 @@ using SistemaCambio.ViewModels;
 
 namespace SistemaCambio.Views;
 
-public partial class MiCuentaWindow : DemoWindow
+public partial class MiCuentaWindow : Window
 {
     public bool CerroSesion { get; private set; }
 

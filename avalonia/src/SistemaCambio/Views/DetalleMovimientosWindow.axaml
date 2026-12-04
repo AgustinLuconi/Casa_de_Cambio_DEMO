@@ -1,5 +1,4 @@
-<hosting:DemoWindow xmlns="https://github.com/avaloniaui"
-        xmlns:hosting="clr-namespace:SistemaCambio.Hosting"
+<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:icon="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
         xmlns:controls="clr-namespace:SistemaCambio.Views.Controls"
@@ -11,7 +10,7 @@
         CanResize="True"
         Background="{DynamicResource AppBackgroundBrush}">
 
-    <hosting:DemoWindow.Styles>
+    <Window.Styles>
         <Style Selector="DataGrid.dense-grid DataGridColumnHeader">
             <Setter Property="Padding" Value="8,2"/>
             <Setter Property="FontSize" Value="11"/>
@@ -49,7 +48,7 @@
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="Padding" Value="12,0"/>
         </Style>
-    </hosting:DemoWindow.Styles>
+    </Window.Styles>
 
     <Grid RowDefinitions="Auto, *, Auto" Margin="12">
 
@@ -306,4 +305,4 @@
                     Click="BtnCancelar_Click"/>
         </StackPanel>
     </Grid>
-</hosting:DemoWindow>
+</Window>

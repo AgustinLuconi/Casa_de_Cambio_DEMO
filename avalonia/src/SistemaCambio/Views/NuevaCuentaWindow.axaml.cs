@@ -1,4 +1,3 @@
-using SistemaCambio.Hosting;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Microsoft.Extensions.DependencyInjection;
@@ -10,7 +9,7 @@ using System.Linq;
 
 namespace SistemaCambio.Views
 {
-    public partial class NuevaCuentaWindow : DemoWindow
+    public partial class NuevaCuentaWindow : Window
     {
         // Columna "LÍMITE ESPECÍFICO": solo visible para cuentas Cliente.
         // Se busca por header (no por índice) para sobrevivir reordenamientos del XAML.

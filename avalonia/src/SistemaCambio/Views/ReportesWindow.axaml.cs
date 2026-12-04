@@ -1,4 +1,3 @@
-using SistemaCambio.Hosting;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
@@ -12,7 +11,7 @@ using System.IO;
 
 namespace SistemaCambio.Views
 {
-    public partial class ReportesWindow : DemoWindow
+    public partial class ReportesWindow : Window
     {
         private readonly ReportesViewModel _viewModel;
 

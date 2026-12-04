@@ -1,4 +1,3 @@
-using SistemaCambio.Hosting;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -9,7 +8,7 @@ using SistemaCambio.ViewModels;
 
 namespace SistemaCambio.Views
 {
-    public partial class LoginWindow : DemoWindow
+    public partial class LoginWindow : Window
     {
         private readonly LoginViewModel _viewModel;
 

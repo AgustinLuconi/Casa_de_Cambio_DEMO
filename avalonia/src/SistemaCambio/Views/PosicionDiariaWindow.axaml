@@ -1,5 +1,4 @@
-<hosting:DemoWindow xmlns="https://github.com/avaloniaui"
-        xmlns:hosting="clr-namespace:SistemaCambio.Hosting"
+<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:SistemaCambio.Views.Controls"
         xmlns:helpers="clr-namespace:SistemaCambio.Views.Helpers"
@@ -12,11 +11,11 @@
         CanResize="True"
         Background="{DynamicResource AppBackgroundBrush}">
 
-    <hosting:DemoWindow.Resources>
+    <Window.Resources>
         <conv:GananciaSignoToBrushConverter x:Key="GananciaSignoToBrushConverter"/>
-    </hosting:DemoWindow.Resources>
+    </Window.Resources>
 
-    <hosting:DemoWindow.Styles>
+    <Window.Styles>
         <Style Selector="DataGrid.dense-grid DataGridColumnHeader">
             <Setter Property="Padding" Value="6,2"/>
             <Setter Property="FontSize" Value="11"/>
@@ -50,7 +49,7 @@
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="Padding" Value="12,0"/>
         </Style>
-    </hosting:DemoWindow.Styles>
+    </Window.Styles>
 
     <Grid RowDefinitions="Auto, *, Auto" Margin="12">
 
@@ -272,4 +271,4 @@
                     Click="BtnCerrar_Click"/>
         </Grid>
     </Grid>
-</hosting:DemoWindow>
+</Window>

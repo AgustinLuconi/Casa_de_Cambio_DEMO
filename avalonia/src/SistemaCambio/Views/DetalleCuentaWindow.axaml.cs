@@ -1,4 +1,3 @@
-using SistemaCambio.Hosting;
 using System;
 using System.IO;
 using Avalonia.Controls;
@@ -12,7 +11,7 @@ using SistemaCambio.Views.Helpers;
 
 namespace SistemaCambio.Views
 {
-    public partial class DetalleCuentaWindow : DemoWindow
+    public partial class DetalleCuentaWindow : Window
     {
         private DetalleCuentaViewModel? _viewModel;
 

@@ -1,4 +1,3 @@
-using SistemaCambio.Hosting;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -13,7 +12,7 @@ using System;
 
 namespace SistemaCambio.Views
 {
-    public partial class CreditoDebitoWindow : DemoWindow
+    public partial class CreditoDebitoWindow : Window
     {
         private readonly Control[] _orden;
         private bool _actualizandoDesdeCombo;

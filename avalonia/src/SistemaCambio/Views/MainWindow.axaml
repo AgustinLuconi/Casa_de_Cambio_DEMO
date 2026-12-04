@@ -1,5 +1,4 @@
-<hosting:DemoWindow xmlns="https://github.com/avaloniaui"
-        xmlns:hosting="clr-namespace:SistemaCambio.Hosting"
+<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:SistemaCambio.ViewModels"
         xmlns:icon="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
@@ -12,11 +11,11 @@
         WindowStartupLocation="CenterScreen"
         Width="1280" MinWidth="960" Height="750" MinHeight="540">
 
-    <hosting:DemoWindow.Resources>
+    <Window.Resources>
         <converters:HexColorToBrushConverter x:Key="HexColorToBrushConverter"/>
-    </hosting:DemoWindow.Resources>
+    </Window.Resources>
 
-    <hosting:DemoWindow.KeyBindings>
+    <Window.KeyBindings>
         <KeyBinding Gesture="F1" Command="{Binding AbrirArbitrajeCommand}"/>
         <KeyBinding Gesture="F2" Command="{Binding AbrirCuentasCommand}"/>
         <KeyBinding Gesture="F3" Command="{Binding AbrirCompraCommand}"/>
@@ -24,7 +23,7 @@
         <KeyBinding Gesture="F5" Command="{Binding AbrirCreditoDebitoCommand}"/>
         <KeyBinding Gesture="F6" Command="{Binding AbrirArqueoCommand}"/>
         <KeyBinding Gesture="F7" Command="{Binding AbrirMovimientosCommand}"/>
-    </hosting:DemoWindow.KeyBindings>
+    </Window.KeyBindings>
 
     <Grid RowDefinitions="Auto, *, Auto">
         
@@ -502,4 +501,4 @@
             </Grid>
         </Border>
     </Grid>
-</hosting:DemoWindow>
+</Window>

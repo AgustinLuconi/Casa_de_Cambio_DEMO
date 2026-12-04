@@ -1,4 +1,3 @@
-using SistemaCambio.Hosting;
 using Avalonia;
 using Avalonia.Collections;
 using Avalonia.Controls;
@@ -21,7 +20,7 @@ using System.Threading.Tasks;
 
 namespace SistemaCambio.Views;
 
-public partial class MainWindow : DemoWindow
+public partial class MainWindow : Window
 {
     private MainWindowViewModel? _viewModel;
     private bool _historialVisible;
