@@ -272,7 +272,7 @@ namespace SistemaCambio.ViewModels
             var sb = new StringBuilder();
             sb.AppendLine("Fecha,Codigo,Operacion,Cuenta,Moneda,Debito,Credito,Observaciones");
             foreach (var m in Movimientos)
-                sb.AppendLine($"{m.Fecha:yyyy-MM-dd HH:mm},{m.CodigoOperacion},{m.TipoOperacion},\"{m.CuentaNombre}\",{m.Moneda},{m.Debito:0.00},{m.Credito:0.00},\"{m.Observaciones}\"");
+                sb.AppendLine($"{m.Fecha:yyyy-MM-dd HH:mm},{m.CodigoOperacion},{CsvHelper.Campo(m.TipoOperacion)},{CsvHelper.Campo(m.CuentaNombre)},{CsvHelper.Campo(m.Moneda)},{m.Debito:0.00},{m.Credito:0.00},{CsvHelper.Campo(m.Observaciones)}");
             return sb.ToString();
         }
 

@@ -356,8 +356,8 @@ namespace SistemaCambio.ViewModels
         private string GenerarCsvEstadoCuenta(List<MovimientoDto> movimientos)
         {
             var sb = new StringBuilder();
-            sb.AppendLine($"Cuenta,{NombreCuenta}");
-            sb.AppendLine($"Tipo,{TipoCuenta}");
+            sb.AppendLine($"Cuenta,{CsvHelper.Campo(NombreCuenta)}");
+            sb.AppendLine($"Tipo,{CsvHelper.Campo(TipoCuenta)}");
             sb.AppendLine();
             sb.AppendLine("Saldos Actuales");
             sb.AppendLine("Moneda,Saldo");
@@ -371,7 +371,7 @@ namespace SistemaCambio.ViewModels
                 var detalle = string.IsNullOrWhiteSpace(m.Observaciones) ? m.TipoOperacion : $"{m.TipoOperacion} - {m.Observaciones}";
                 decimal debe = m.Monto < 0 ? Math.Abs(m.Monto) : 0;
                 decimal haber = m.Monto > 0 ? m.Monto : 0;
-                sb.AppendLine($"{m.Fecha:yyyy-MM-dd HH:mm},OP-{m.OperacionId:D5},\"{detalle}\",{m.Moneda},{debe:0.00},{haber:0.00},{(m.Conciliado ? "Si" : "No")}");
+                sb.AppendLine($"{m.Fecha:yyyy-MM-dd HH:mm},OP-{m.OperacionId:D5},{CsvHelper.Campo(detalle)},{CsvHelper.Campo(m.Moneda)},{debe:0.00},{haber:0.00},{(m.Conciliado ? "Si" : "No")}");
             }
             return sb.ToString();
         }

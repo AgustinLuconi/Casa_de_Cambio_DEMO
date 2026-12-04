@@ -106,7 +106,7 @@ namespace SistemaCambio.ViewModels
             var sb = new StringBuilder();
             sb.AppendLine("ID,Fecha,Tipo,MontoOrigen,MontoDestino,Cotizacion,Observaciones");
             foreach (var op in Operaciones)
-                sb.AppendLine($"{op.Id},{op.Fecha:yyyy-MM-dd HH:mm},{op.TipoOperacion},{op.MontoTotalOrigen},{op.MontoTotalDestino},{op.CotizacionAplicada},\"{op.Observaciones}\"");
+                sb.AppendLine($"{op.Id},{op.Fecha:yyyy-MM-dd HH:mm},{CsvHelper.Campo(op.TipoOperacion)},{op.MontoTotalOrigen},{op.MontoTotalDestino},{op.CotizacionAplicada},{CsvHelper.Campo(op.Observaciones)}");
             return sb.ToString();
         }
 
@@ -116,7 +116,7 @@ namespace SistemaCambio.ViewModels
             var sb = new StringBuilder();
             sb.AppendLine("ID,Cuenta,Tipo,Moneda,Saldo");
             foreach (var f in Saldos)
-                sb.AppendLine($"{f.Id},\"{f.Nombre}\",{f.Tipo},{f.Moneda},{f.Saldo}");
+                sb.AppendLine($"{f.Id},{CsvHelper.Campo(f.Nombre)},{CsvHelper.Campo(f.Tipo)},{CsvHelper.Campo(f.Moneda)},{f.Saldo}");
             return sb.ToString();
         }
 

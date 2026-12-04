@@ -172,7 +172,7 @@ namespace SistemaCambio.ViewModels
             var sb = new StringBuilder();
             sb.AppendLine("ID,Cuenta,Tipo,Saldos");
             foreach (var c in Cuentas)
-                sb.AppendLine($"{c.Id},\"{c.Nombre}\",{c.Tipo},\"{c.SaldosResumen}\"");
+                sb.AppendLine($"{c.Id},{CsvHelper.Campo(c.Nombre)},{CsvHelper.Campo(c.Tipo)},{CsvHelper.Campo(c.SaldosResumen)}");
             return sb.ToString();
         }
 
